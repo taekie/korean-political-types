@@ -593,6 +593,123 @@ footer a.source:focus:not(:focus-visible){outline:0}
  .ciRange strong{margin-left:1px}
 }
 </style>
+<style>
+#wages{scroll-margin-top:12px;--wg-ink:#272521;--wg-soft:#685f55;--wg-bg:#f1e8dc;--wg-teal:#117371;--wg-russet:#b34a27;color:var(--wg-ink);margin-block:19px 20px;padding-top:0;letter-spacing:-.02em}
+#wageBody[hidden]{display:none}
+#wageTitle{display:flex;align-items:center;gap:12px;letter-spacing:inherit;min-height:38px;text-align:left}
+#wageTitle:after{content:'';width:9px;height:9px;border:solid #746554;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#wageTitle[aria-expanded=true]:after{transform:rotate(45deg) translate(-2px,-2px)}
+#wages button:hover{color:#755132}
+#wages :focus{outline:none}
+#wages :focus-visible{outline:2px solid #855015!important;outline-offset:3px}
+.wgControls,.wgControls label,.wgBase{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.wgControls{gap:10px 20px;margin:14px 0 22px;font-size:14px;font-weight:640}
+.wgControls select,.wgBase button{font:inherit;font-weight:540;cursor:pointer;background:var(--wg-bg);padding:7px 12px;border:0;border-radius:4px;color:inherit;line-height:1.35}
+.wgControls select{min-width:165px;height:34px}
+.wgBase{margin-left:auto;gap:4px}
+.wgBase button[aria-pressed=true]{background:#3b3731;color:white!important;font-weight:670}
+#wgChart{--wg-cols:95px minmax(0,1fr) minmax(300px,29%);--wg-gap:clamp(22px,3vw,48px);--wg-node:102px;--wg-height:168px}
+.wgRow{display:grid;grid-template-columns:var(--wg-cols);gap:var(--wg-gap);align-items:center}
+.wgRow+.wgRow{margin-top:30px}
+.wgGender b{display:block;font-size:23px;line-height:1.3}
+.wgGender span,.wgNote,.wgSource{font-size:14px;color:var(--wg-soft)}
+.wgGender span{display:block;margin-top:4px}
+.wgHeads{display:flex;justify-content:space-between;gap:18px;align-items:end;font-size:15px;font-weight:690;margin-bottom:14px;line-height:1.3}
+.wgHeads span:last-child{text-align:right}
+.wgFlow{position:relative;height:var(--wg-height);margin-inline:var(--wg-node)}
+.wgFlow svg{display:block;width:100%;height:100%;overflow:visible}
+.wgFlow path{transition:opacity 120ms;cursor:pointer}
+.wgFlow path[data-flow="0"]{fill:#acbdb9}
+.wgFlow path[data-flow="3"]{fill:#cdc3b4}
+.wgFlow path[data-flow="2"]{fill:#439b99}
+.wgFlow path[data-flow="1"]{fill:#d9764c}
+.wgNode{position:absolute;display:flex;flex-direction:column;justify-content:center;font-weight:580;font-size:14px;width:var(--wg-node);line-height:1.3}
+.wgNode strong{font-size:20px;font-weight:720}
+.wgLeft{right:100%;text-align:right;padding-right:12px;border-right:8px solid #514d45}
+.wgRight{left:100%;text-align:left;padding-left:12px;border-left:8px solid #514d45}
+.wgTable{align-self:stretch;display:grid;grid-template-rows:auto repeat(4,1fr);min-width:0}
+.wgTable>div,.wgTable>button{display:grid;align-items:center;grid-template-columns:1fr 64px 70px;gap:6px;text-align:right}
+.wgTable>div{font-size:13px;color:var(--wg-soft);margin-bottom:8px}
+.wgTable>div span:first-child,.wgTable button span:first-child{text-align:left}
+.wgTable button{font-size:15px;letter-spacing:inherit;line-height:1.25;min-height:34px;border-radius:3px}
+.wgTable button b{font-size:20px;font-weight:670}
+.wgTable button small{font-size:14px;font-weight:450;color:var(--wg-soft)}
+.wgTable button span:before{content:'';display:inline-block;width:11px;height:11px;margin-right:7px;background:#acbdb9;border-radius:2px}
+.wgTable [data-flow="3"] span:before{background:#cdc3b4}
+.wgTable [data-flow="1"] span:before{background:#d9764c}
+.wgTable [data-flow="2"] span:before{background:#439b99}
+.wgTable [data-flow="1"]{color:var(--wg-russet);font-weight:690}
+.wgTable [data-flow="2"]{color:var(--wg-teal);font-weight:690}
+.wgTable button:hover,.wgTable button[aria-pressed=true]{background:#f0e8dd}
+#wgChart .wgFaint{opacity:.32}
+#wgChart .wgTable .wgFaint{opacity:.65}
+.wgNote{margin:22px 0 5px;line-height:1.55}
+.wgSource summary{display:inline-block;cursor:pointer;font-weight:610}
+.wgSource summary:before{content:'▸ ';font-size:12px}.wgSource[open] summary:before{content:'▾ '}
+.wgSource p{margin:6px 0;line-height:1.5}
+.wgSource b{color:var(--wg-ink)}
+@media(max-width:1050px){
+ #wgChart{--wg-cols: minmax(0,1fr) 282px;--wg-node:90px;--wg-gap:14px 27px}
+ .wgGender{grid-column:1/-1;display:flex;align-items:baseline;gap:9px}.wgGender b{font-size:20px}
+ .wgGender span{margin:0}.wgTable>div,.wgTable>button{grid-template-columns:1fr 53px 61px}
+ .wgTable button{font-size:14px}.wgTable button b{font-size:18px}
+}
+@media(max-width:780px){
+ #wgChart{--wg-cols:1fr;--wg-node:80px;--wg-gap:12px;--wg-height:148px}
+ .wgTable{margin-top:5px}.wgTable>div{margin-bottom:2px}
+ .wgBase{margin-left:0}.wgControls{margin:10px 0 20px;gap:9px}
+ .wgControls label{flex:1 1 195px}.wgControls select{flex:1;min-width:0;padding-inline:6px}
+ .wgHeads{font-size:14px;margin-bottom:12px}
+ .wgNode{font-size:13px}.wgNode strong{font-size:17px}.wgLeft{padding-right:6px}.wgRight{padding-left:6px}
+ .wgTable>div,.wgTable>button{grid-template-columns:1fr 66px 66px}
+ .wgRow+.wgRow{margin-top:24px}.wgNote,.wgSource{font-size:13px}
+}
+@media(max-width:450px){
+ .wgControls{display:grid;grid-template-columns:1.15fr 1fr;gap:8px}
+ .wgControls label{display:block;font-size:13px;min-width:0}
+ .wgControls select{width:100%;display:block;font-size:14px;margin-top:3px}
+ .wgBase{grid-column:1/-1}.wgBase button{padding:6px 10px;font-size:13px}
+ .wgHeads{font-size:13px;gap:10px}.wgTable button{min-height:32px}
+ #wgChart{--wg-node:73px;--wg-height:140px}
+}
+@media(prefers-reduced-motion:reduce){.wgFlow path{transition:none}}
+#ciControls{display:flex;align-items:center;flex-wrap:wrap;column-gap:18px;row-gap:5px;margin-bottom:14px}
+#ciControls #attributes{margin:0;width:100%}
+#ciToggleLabel{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:560;cursor:pointer;white-space:nowrap;padding-block:5px}
+#ciToggle{margin:0;width:16px;height:16px;accent-color:#403a34;cursor:pointer}
+#ciToggle:focus:not(:focus-visible),#ciPanel select:focus:not(:focus-visible),#segments [role=button]:focus:not(:focus-visible){outline:none}
+#ciPanel[hidden],#ciPair[hidden]{display:none}
+#ciPanel{margin:16px 0 4px;display:flex;gap:10px 28px;align-items:flex-start;flex-wrap:wrap}
+#ciToolbar{display:grid;gap:7px;max-width:100%}
+#ciToolbar select{font:inherit;cursor:pointer;color:#3e3932;border:none;border-radius:4px;padding:7px 9px;background:#f1e7dc;font-size:14px;font-weight:650;max-width:100%;min-width:0}
+#ciPair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:5px}
+#ciPair select{font-size:13px;font-weight:500;padding:5px 6px}
+#ciReadout{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 32px;max-width:100%}
+.ciColumn{min-width:155px;font-size:14px}
+.ciColumn b{display:block;font-weight:660}
+.ciEstimate{font-size:21px;font-weight:720;letter-spacing:-.025em;margin-right:5px}
+.ciColumn small{font-size:13px}
+.ciRange{font-size:13px;color:#655c50}
+.ciRange strong{color:#37332c;font-weight:620;margin-left:3px}
+#ciMethod{margin:0;flex-basis:100%;font-size:13px;color:#685b4e;padding:0}
+#ciMethod summary{font-size:13px;font-weight:540;cursor:pointer}
+#ciMethod p{margin:5px 0;font-size:13px;max-width:870px;line-height:1.55}
+.ciBar{pointer-events:none;stroke-width:1.7;fill:none;opacity:.67}
+#segments.ciOn [role=button]{cursor:pointer;border-radius:0 0 4px 4px;padding-bottom:5px}
+#segments.ciOn [role=button]:hover{background:#f3ece2}
+#segments.ciOn [role=button].ciActive{background:#efe3d4}
+#segments.ciOn [role=button]:focus-visible{outline-offset:-3px}
+#segments.ciOn #comparePlot:not(.few) g.ciOther:not(.reveal){opacity:.24}
+@media(max-width:740px){
+ #ciReadout{gap:10px 14px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ciColumn{min-width:0;font-size:13px}
+ .ciColumn:last-child{grid-column:1/-1}
+ .ciEstimate{font-size:18px;margin-right:2px}
+ .ciColumn small,.ciRange{font-size:12px}
+ #ciControls{column-gap:10px}
+ .ciRange strong{margin-left:1px}
+}
+</style>
 <main><header><span>2026년 입법·정책 현안조사</span><span>전국 6,084명</span></header>
 <h1>한국인의 10가지 정치성향</h1>
 <p class="intro">46개 문항을 여섯 축으로 묶어 나눈 열 가지 유형　<a id="modelLink" href="four/">4축 재분류와 비교 ↗</a></p>
@@ -643,6 +760,21 @@ footer a.source:focus:not(:focus-visible){outline:0}
 <p class="sub" id="explain"></p>
 <div class="flex end"><p class="sub">곡선은 각 선택지의 가중 응답률을 이어 그렸습니다.<br>인원은 원자료 기준이며 반올림으로 비율의 합이 100%와 다를 수 있습니다.</p><button id="returnTop">문항 맨 위로 ↑</button></div>
 </div></section>
+<section id="wages" class="line web" aria-labelledby="wageTitle">
+<h2><button type="button" id="wageTitle" aria-expanded="false" aria-controls="wageBody">성별로 본 동일임금 관련 응답</button></h2>
+<div id="wageBody" hidden>
+<div class="wgControls">
+ <label>집단<select id="wgGroup"></select></label>
+ <label>문항<select id="wgPair">
+  <option value="0">성별과 국적</option><option value="1">성별과 고용 형태</option><option value="2">고용 형태와 국적</option>
+ </select></label>
+ <div class="wgBase" role="group" aria-label="표의 비율 기준"><button type="button" aria-pressed="true" data-base="all">성별 전체 기준</button><button type="button" aria-pressed="false" data-base="row">찬반별 기준</button></div>
+</div>
+<div id="wgChart"></div>
+<p class="wgNote" id="wgNote"></p>
+<details class="wgSource"><summary>설문 문항과 집계 기준</summary><div id="wgDetails"></div></details>
+</div>
+</section>
 <section class="line"><div class="axisTitle"><h2>유형별 여섯 축 점수와 응답률</h2><button type="button" class="axisHelp" popovertarget="axisGuide" aria-label="축 점수와 응답률 설명, 5단계 범례" aria-controls="axisGuide"><span aria-hidden="true">i</span></button></div><div id="matrixItems"></div></section>
 <section id="segments" class="line web" aria-labelledby="segmentTitle">
  <div class="flex"><h2 id="segmentTitle">집단별 정치 성향 유형 분포</h2>
@@ -1333,6 +1465,7 @@ function renderContrasts(i){
 
 function pick(i,move=false){
  if(i!==selected||!against.options.length)syncAnswers(i);
+ if(i!==selected||+wgGroup.value<=ALL)wgSync(i);
  renderContrasts(i);
  selected=i;const g=groups[i],t=g.tag;
  $('axisHeading').textContent=i===ALL?'여섯 축의 전국 평균':'이 유형의 정체성';
@@ -1773,6 +1906,111 @@ new ResizeObserver(drawComparison).observe($('comparePlot'));
 
 const segmentObserver=new ResizeObserver(drawSegment);
 segmentObserver.observe($('segmentChart').querySelector('svg'));
+const wgData=[{"cat":"정치성향","label":"노동·복지 진보","rows":[[[[185,182,32,25],[42.57966119846397,42.326389214302395,7.771606114328409,7.322343472905249]],[[313,54,47,10],[72.9859251268068,11.920125285959625,13.02907934399009,2.064870243243568]],[[183,177,34,30],[42.47832927858097,43.536675192215824,7.872938034211377,6.112057494991814]]],[[[129,85,32,25],[42.450541289293724,34.021597058623094,13.704703618659035,9.823158033424146]],[[180,34,48,9],[64.7482346201494,11.723903727767414,19.315668047506755,4.212193604576426]],[[141,87,20,23],[48.624124571499905,35.439778096156246,7.5311203364528545,8.404976995890987]]]]},{"cat":"정치성향","label":"다수당 주도 진보","rows":[[[[130,145,38,37],[37.54205689340192,39.12940899010191,11.741790200617912,11.586743915878253]],[[229,46,52,23],[63.71491040845633,12.956555475047468,16.796654849837022,6.531879266659141]],[[141,140,27,42],[42.01408848803795,38.49747677025545,7.2697586059819015,12.21867613572471]]],[[[110,126,54,41],[34.8417039984361,33.45342996937907,17.764926898631906,13.93993913355288]],[[195,41,67,28],[57.61251270308198,10.682621264733296,21.453082074057534,10.251783958127252]],[[134,128,30,39],[43.11550741016811,35.95008736697132,9.491123486899921,11.443281735960625]]]]},{"cat":"정치성향","label":"협치 중도","rows":[[[[55,138,52,119],[14.20974361246159,36.90905854489028,15.29547827513098,33.58571956751715]],[[140,53,109,62],[37.280128602040975,13.838673555310894,31.675022307097695,17.20617553555043]],[[81,168,26,89],[23.247142465654537,45.7080084434841,6.258079421938034,24.78676966892328]]],[[[45,150,62,131],[11.40148267223624,36.65887413584764,16.12832751218747,35.81131567972865]],[[144,51,119,74],[37.07031763301402,10.99003917506987,32.63837398083516,19.30126921108095]],[[76,187,31,94],[20.954727512751923,48.753964101097274,6.57508267167179,23.716225714479034]]]]},{"cat":"정치성향","label":"친노동 사회보수","rows":[[[[30,132,36,76],[9.265016839061406,44.73263597281157,14.135390576713174,31.86695661141387]],[[132,30,80,32],[42.9960743967344,11.001578415138582,33.719818035068734,12.282529153058299]],[[50,162,16,46],[18.59433359762212,58.12155883418101,4.806073818152462,18.47803375004442]]],[[[39,151,37,129],[10.346233514791933,39.57748078441022,11.727459630767243,38.34882607003061]],[[150,40,117,49],[39.681242330860734,10.242471968341428,37.056199939861294,13.020085760936565]],[[56,211,20,69],[16.31161603603908,60.425826234682965,5.762077109520092,17.50048061975791]]]]},{"cat":"정치성향","label":"친시장 사회진보","rows":[[[[144,122,63,39],[39.38113873444556,32.64298820351048,17.06701376285799,10.908859299185965]],[[185,81,56,46],[51.94210807061709,20.082018867338967,15.30597235681715,12.669900705226803]],[[130,111,77,50],[37.06069596598992,30.187384461444314,19.387456531313635,13.364463041252137]]],[[[122,103,49,39],[35.6314368054013,31.829936211397875,16.88324853391537,15.655378449285456]],[[164,61,47,41],[47.23751780337094,20.223855213428234,18.262899791432986,14.275727191767842]],[[125,86,46,56],[37.43365735580996,28.066760238993968,15.081027983506711,19.418554421689365]]]]},{"cat":"정치성향","label":"계엄 긍정파","rows":[[[[89,132,46,61],[26.63817781622493,39.21366700564952,15.608274664992758,18.53988051313279]],[[167,54,68,39],[49.99650906525873,15.855335756615698,20.910450215257594,13.23770496286795]],[[104,131,31,62],[33.02475384060877,37.882205439907594,9.22169864060893,19.871342078874722]]],[[[116,132,43,73],[31.950102125940234,36.203822542265435,10.897829750907189,20.94824558088713]],[[174,74,69,47],[47.19027253436854,20.96365213383716,19.73749846327142,12.108576868522906]],[[99,144,60,61],[25.795366363984986,41.13240463365496,17.05256551286245,16.019663489497617]]]]},{"cat":"정치성향","label":"친노동 보수","rows":[[[[141,156,40,50],[37.63942611764801,39.365618002155976,9.401984744769821,13.592971135426152]],[[236,61,52,38],[61.883732616602735,15.12131150320128,13.862147263466026,9.132808616729951]],[[129,159,52,47],[33.865097074744725,41.88078280532404,13.17631378767313,11.077806332258099]]],[[[76,107,45,44],[28.726589944323436,36.26066915268612,17.608520620252595,17.404220282737853]],[[148,35,57,32],[52.17098077206037,12.81627832494921,22.913626282687986,12.099114620302467]],[[92,113,29,38],[35.5448603989682,39.53974665578016,10.790250165607848,14.125142779643825]]]]},{"cat":"정치성향","label":"안보 보수","rows":[[[[16,108,18,56],[8.016335376686765,57.602472691308726,7.172460907104355,27.20873102490013]],[[67,57,42,32],[31.973791212197792,33.64501685579774,19.369404877315162,15.011787054689313]],[[23,86,11,78],[10.183879331748516,41.15931675776443,5.0049169520426044,43.65188695844444]]],[[[17,123,24,85],[6.836059968309783,51.30522052217276,7.4579507984391045,34.40076871107834]],[[82,58,59,50],[31.796243345860585,26.345037144621994,21.33102911423989,20.52769039527755]],[[33,108,8,100],[12.013944817727602,41.11332764237288,2.280065949021289,44.59266159087823]]]]},{"cat":"정치성향","label":"성장 우선 보수","rows":[[[[22,86,21,68],[9.915355367374929,46.18838201422198,10.274348607338814,33.62191401106434]],[[59,49,31,58],[28.566980379015217,27.536757002581652,14.173013600046794,29.72324901835636]],[[20,70,23,84],[9.072119013606967,33.66787496545504,11.117584961106777,46.14242105983122]]],[[[27,111,25,89],[10.258773618908304,46.67818951282427,9.72875730821688,33.33427956005057]],[[95,43,44,70],[36.41277411288007,20.524189018852496,15.144324831277423,27.918712036989994]],[[28,111,24,89],[11.40421527072102,40.152883673436484,8.583315656404165,39.85958539943836]]]]},{"cat":"정치성향","label":"친윤 강경 보수","rows":[[[[20,75,22,66],[9.196164983111316,38.865691529295475,11.100112264967336,40.83803122262591]],[[52,43,33,55],[26.247659468714268,21.814197043692506,18.108673536814063,33.82946995077917]],[[14,71,28,70],[6.151608440487291,38.204724565041076,14.144668807591366,41.498998186880286]]],[[[33,69,31,82],[15.249802924062722,30.045909752943935,14.321413011260795,40.38287431173254]],[[58,44,38,75],[26.130710677033015,19.165001999973637,17.025184603701994,37.679102719291336]],[[29,67,35,84],[11.889482871833787,31.266412408901225,17.681733063489737,39.16237165577525]]]]},{"cat":"전체","label":"전국","rows":[[[[832,1276,368,597],[26.198261983387372,40.760886127527414,12.141488437164988,20.899363451920184]],[[1580,528,570,395],[49.748699127600084,17.21044898331462,19.51497582959759,13.525876059487585]],[[875,1275,325,598],[28.353225151802565,40.91044980539529,9.986525268749807,20.749799774052388]]],[[[714,1157,402,738],[22.737701683072896,37.53895463074156,13.676842264288094,26.04650142189751]],[[1390,481,665,475],[44.176242129865685,16.10041418394889,23.148897331295842,16.574446354889737]],[[813,1242,303,653],[26.389802345333965,40.93533711582751,10.024741602027047,22.650118936811563]]]]},{"cat":"고용 지위","label":"임금근로자","rows":[[[[458,707,219,292],[26.376954206478334,41.41733292492356,13.838544546951011,18.367168321647075]],[[885,280,306,205],[50.8661863472746,16.928100784127295,19.60825731918444,12.597455549413649]],[[499,692,178,307],[29.906015527405334,40.568428139053665,10.309483226024012,19.21607310751694]]],[[[454,739,251,460],[22.57999029374123,38.538418943151065,13.036656421118817,25.844934341988914]],[[904,289,398,313],[45.49468054100897,15.62372869588332,21.42828697958525,17.45330378352247]],[[519,783,186,416],[25.92774192340105,40.99522559719318,9.688904791458983,23.38812768794683]]]]},{"cat":"고용 지위","label":"고용원이 있는 자영업자","rows":[[[[24,43,5,13],[25.16113364339988,49.6419862730579,6.980238503368893,18.21664158017333]],[[39,28,8,10],[46.53043116692895,28.27268874952882,10.160087058293398,15.036793025248823]],[[16,31,13,25],[20.82917305667898,35.86134516854338,11.31219909008979,31.99728268468786]]],[[[40,54,34,45],[20.60746655560961,28.704111341633492,23.269671924984806,27.418750177772097]],[[62,32,62,17],[34.365782354960906,14.94579554228219,40.37778056966487,10.310641533092031]],[[60,64,14,35],[35.02446579652322,39.71909712810257,8.852672684071186,16.40376439130303]]]]},{"cat":"고용 지위","label":"고용원이 없는 자영업자","rows":[[[[57,116,24,63],[20.795862335922944,46.521006071189824,7.533416294332036,25.14971529855521]],[[143,30,54,33],[55.53254694987403,11.78432145723874,20.003767209328025,12.679364383559223]],[[64,133,17,46],[22.831351537530537,52.70496262167151,5.4979270927244395,18.96575874807352]]],[[[103,177,56,107],[23.303943957678328,38.06587749411056,12.468606138805525,26.161572409405604]],[[204,76,89,74],[42.72773576585159,18.6420856859373,21.794818793254493,16.83535975495663]],[[113,180,46,104],[25.16211078942707,39.360443769679,10.610439307056781,24.867006133837148]]]]},{"cat":"고용 지위","label":"무급가족종사자","rows":[[[[38,49,8,25],[35.29974887945972,37.49299737573972,5.601378902277299,21.605874842523285]],[[51,36,25,8],[46.7637855084693,26.028960746730117,21.25842162543329,5.948832119367296]],[[29,47,17,27],[27.23408858714046,40.788118546762135,13.667039194596558,18.310753671500855]]],[[[13,13,5,12],[38.18705006314742,23.073386264339412,10.878741694846699,27.860821977666465]],[[17,9,11,6],[45.94151994847936,15.318916379007469,23.501807760147557,15.237755912365602]],[[13,15,5,10],[37.70086468430246,31.74246302432447,11.364927073691659,19.191745217681415]]]]},{"cat":"임금근로자","label":"상용근로자","rows":[[[[373,549,174,230],[27.073607458493697,40.691014422783866,13.498651251460357,18.736726867262043]],[[697,225,246,158],[50.49199625679626,17.272625624481297,19.907091885515147,12.32828623320726]],[[397,546,150,233],[29.77694709266369,40.62214104964773,10.795311617290379,18.805600240398185]]],[[[390,628,211,394],[22.641857532947547,38.26228805475528,12.99077294607533,26.10508146622183]],[[761,257,337,268],[44.49586487959966,16.4082807081032,21.260288282728162,17.835566129568967]],[[440,658,161,364],[25.65753519472084,40.098617967606955,9.975095284302027,24.268751553370176]]]]},{"cat":"임금근로자","label":"임시·일용근로자","rows":[[[[85,158,45,62],[23.59789479175094,44.314731689118936,15.194432372211844,16.892941146918247]],[[188,55,60,47],[52.358889483064296,15.55373699780556,18.41615922360414,13.671214295525957]],[[102,146,28,74],[30.42088981769998,40.35415888896848,8.3714373462628,20.853513947068716]]],[[[64,111,40,66],[22.208939668648842,40.19452223886906,13.311843940631721,24.284694151850363]],[[143,32,61,45],[51.48510746602606,10.918354441491859,22.43586420920182,15.160673883280268]],[[79,125,25,52],[27.5483148933151,46.37265678191276,7.972468715965462,18.106559608806666]]]]},{"cat":"주관적 계층","label":"중상층","rows":[[[[48,40,17,24],[35.50828678670773,31.443241766838007,13.196257299880758,19.8522141465735]],[[63,25,23,18],[50.904385384327725,16.047143169218,19.044343036738123,14.004128409716133]],[[42,44,23,20],[36.12628446797703,33.82244395308883,12.57825961861146,17.473011960322673]]],[[[42,49,15,30],[29.662335307895667,30.496210191703796,14.833848453439767,25.007606046960785]],[[69,22,28,17],[44.833665815758685,15.324879683840795,23.393080103484948,16.448374396915604]],[[46,51,11,28],[35.76346511188202,32.463280807361606,8.732718649453405,23.040535431302995]]]]},{"cat":"주관적 계층","label":"중간층","rows":[[[[396,577,175,295],[25.409313856994846,39.07342746639858,12.679557708525293,22.837700968081293]],[[717,256,286,184],[46.013818817857356,18.468922505536053,21.536696273198785,13.980562403407802]],[[425,578,146,294],[28.360736283709993,39.189778807346144,9.728135281810115,22.721349627133726]]],[[[371,581,214,385],[22.159529752485287,36.26736805507949,14.56842475704009,27.004677435395188]],[[703,249,368,231],[41.80695940672077,16.61993840084396,25.75907941676129,15.814022775673973]],[[445,626,140,340],[27.429057472559297,40.13698135092283,9.298897036966066,23.13506413955187]]]]},{"cat":"주관적 계층","label":"중하층","rows":[[[[323,550,143,223],[26.115001188836303,43.654457307446776,11.432806677482807,18.797734826234088]],[[655,218,214,152],[52.68455717727915,17.084901319003915,17.573216990985305,12.657324512731595]],[[338,531,128,242],[27.605367786802688,42.65240638146177,9.942440079516428,19.79978575221908]]],[[[245,457,142,286],[21.35487310039098,40.199053620019725,12.334039289484702,26.112033990104553]],[[513,189,229,199],[44.96603575604567,16.587890964365027,20.38676290221121,18.05931037737805]],[[254,488,133,255],[22.436609009676967,42.91618964857992,11.252303380198713,23.39489796154437]]]]},{"cat":"주관적 계층","label":"최하층","rows":[[[[65,109,33,55],[26.7381750549111,40.636259960028454,12.037503182792943,20.588061802267525]],[[145,29,47,41],[56.02961682683307,11.344818188106434,17.71877082450571,14.906794160554758]],[[70,122,28,42],[28.324225358171056,45.42416229316777,10.45145287953299,15.80015946912821]]],[[[56,70,31,37],[31.235361602068018,36.597770627565836,13.721917358345893,18.44495041202024]],[[105,21,40,28],[58.46663875210549,9.366493477528342,18.287603959091186,13.879263811274944]],[[68,77,19,30],[35.550790385151075,41.20345232604562,9.406488575262834,13.839268713540449]]]]}];
+const wgPanel=$('wages'),wgGroup=$('wgGroup'),wgPair=$('wgPair'),wgChart=$('wgChart');
+const wgPairs=[['B12_5','C31'],['B12_5','B13_6'],['B13_6','C31']];
+const wgNames={B12_5:'남녀 동일임금 의무 강화',C31:'동일 직무의 내·외국인 임금',B13_6:'정규직·비정규직 처우 격차 축소 의무 강화'};
+let wgRowBase=false,wgLock=-1;
+wgGroup.add(new Option('전국',String(ALL)));
+for(const cat of new Set(wgData.filter((_,i)=>i!==ALL).map(x=>x.cat))){
+ const tag=document.createElement('optgroup');tag.label=cat;
+ wgData.forEach((x,i)=>{if(x.cat===cat)tag.append(new Option(x.label,String(i)))});
+ wgGroup.append(tag);
+}
+function wgFocus(flow){
+ wgChart.querySelectorAll('[data-flow]').forEach(el=>{
+  el.classList.toggle('wgFaint',flow>=0&&+el.dataset.flow!==flow);
+  if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',String(+el.dataset.flow===wgLock));
+ });
+}
+function wgDraw(){
+ if($('wageBody').hidden)return;
+ const entry=wgData[+wgGroup.value],pair=+wgPair.value;
+ const [left,right]=wgPairs[pair],l=['찬성','반대'],r=right==='C31'?['동일해야','달라도 됨']:l;
+ const sum=a=>a.reduce((x,y)=>x+y,0);
+ wgLock=-1;
+ function panel(row,s){
+  const [n,p]=row[pair],total=sum(n);
+  const a=p[0]+p[1],b=p[0]+p[2],gender=s?'남성':'여성';
+  const drawOrder=[0,3,1,2],gap=13,H=100+gap;
+  const starts=[0,p[0],a+gap,a+gap+p[2]],ends=[0,b+gap,p[0],b+gap+p[1]];
+  const nodes=([a,b]).map((x,side)=>[x,100-x].map((v,j)=>{
+   const nGroup=side?n[j]+n[j+2]:n[j*2]+n[j*2+1];
+   return '<div class="wgNode '+(side?'wgRight':'wgLeft')+'" style="top:'+(j?x+gap:0)*100/H+'%;height:'+v*100/H+'%" title="'+fmt(nGroup)+'명">'+(side?r:l)[j]+'<strong>'+pct(v)+'</strong></div>';
+  }).join('')).join('');
+  const paths=drawOrder.map(k=>{
+   const y=starts[k],z=ends[k],u=y+p[k],v=z+p[k];
+   return '<path data-flow="'+k+'" d="M0 '+y+' C43 '+y+' 57 '+z+' 100 '+z+' V'+v+' C57 '+v+' 43 '+u+' 0 '+u+' Z" stroke="#fff9f2" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+  }).join('');
+  const rows=p.map((v,k)=>{
+   const j=k>>1,base=wgRowBase?(j?100-a:a):100;
+   const denominator=wgRowBase?n[j*2]+n[j*2+1]:total;
+   const value=denominator?pct(100*v/base):'—';
+   const label=l[j]+' → '+r[k%2];
+   const tip=gender+' '+(wgRowBase?l[j]+'자 ':'전체 ')+fmt(denominator)+'명 중 '+fmt(n[k])+'명 · 가중 비율 '+value;
+   return '<button type="button" data-flow="'+k+'" aria-pressed="false" title="'+tip+'" aria-label="'+gender+' '+label+', '+tip+'"><span>'+label+'</span><b>'+value+'</b><small>'+fmt(n[k])+'명</small></button>';
+  }).join('');
+  return '<div class="wgRow"><div class="wgGender"><b>'+gender+'</b><span>'+fmt(total)+'명</span></div>'+
+   '<div><div class="wgHeads"><span>'+wgNames[left]+'</span><span>'+wgNames[right]+'</span></div>'+
+   '<div class="wgFlow">'+nodes+'<svg aria-hidden="true" viewBox="0 0 100 '+H+'" preserveAspectRatio="none">'+paths+'</svg></div></div>'+
+   '<div class="wgTable"><div><span>두 문항의 응답 조합</span><span>'+(wgRowBase?'찬반별':'전체 중')+'</span><span>인원</span></div>'+rows+'</div></div>';
+ }
+ wgChart.innerHTML=entry.rows.map(panel).join('');
+ for(const el of wgPanel.querySelectorAll('[data-base]'))el.setAttribute('aria-pressed',String((el.dataset.base==='row')===wgRowBase));
+ const small=entry.rows.some(row=>sum(row[pair][0])<100);
+ $('wgNote').textContent=(wgRowBase?'띠의 폭은 각 성별 전체를, 표의 비율은 첫 문항의 찬성자와 반대자를 각각 100%로 계산했습니다. 조사 가중치를 적용했습니다. ':'띠의 폭과 표의 비율은 각 성별 전체를 100%로 한 가중 비율입니다. ')+'인원은 실제 응답자 수입니다.'+(small?' 응답자가 100명 미만인 집단은 해석에 주의하세요.':'');
+ $('wgDetails').innerHTML=[left,right].map(k=>{
+  const q=questions[k];
+  return '<p><b>'+k+'</b>　'+(k==='C31'?q.choices.join(' / '):q.text.split(/[-?]\d+\.\s*/).pop())+'</p>';
+ }).join('')+'<p>‘매우’와 ‘다소’를 합쳐 찬성과 반대로 구분했습니다. 화살표는 같은 사람의 두 응답을 연결합니다. '+(right==='C31'?'한 문항은 기업의 법적 의무 강화를, 다른 문항은 같은 일에 국적에 따라 임금이 달라도 되는지를 물었습니다. ':'두 문항 모두 기업의 의무를 강화하는 정책에 대한 의견을 물었습니다. ')+'반올림으로 합계가 100%와 다를 수 있습니다.</p>';
+}
+function wgOpen(open){
+ $('wageTitle').setAttribute('aria-expanded',String(open));$('wageBody').hidden=!open;
+ if(open)wgDraw();
+}
+function wgSync(i){
+ if(+wgGroup.value!==i){wgGroup.value=String(i);wgDraw()}
+}
+$('wageTitle').onclick=()=>{
+ const open=$('wageBody').hidden;
+ wgOpen(open);
+ if(open)wgPanel.scrollIntoView({block:'start'});
+ writeSelection(open?'wages':'top');
+};
+wgGroup.onchange=()=>{
+ const choice=+wgGroup.value;
+ if(choice<=ALL)pick(choice);
+ else if(selected!==ALL){pick(ALL);wgGroup.value=String(choice)}
+ wgDraw();writeSelection('wages');
+};
+wgPair.onchange=()=>{wgDraw();writeSelection('wages')};
+wgPanel.querySelectorAll('[data-base]').forEach(el=>el.onclick=()=>{
+ wgRowBase=el.dataset.base==='row';wgDraw();writeSelection('wages');
+});
+for(const event of ['pointerover','pointerout','focusin','focusout','click']){
+ wgChart.addEventListener(event,e=>{
+  const branch=e.target.closest('[data-flow]');if(!branch)return;
+  const k=+branch.dataset.flow;
+  if(event==='click'){wgLock=wgLock===k?-1:k;wgFocus(wgLock);return}
+  if(wgLock===-1)wgFocus(['pointerout','focusout'].includes(event)?-1:k);
+ });
+}
+wgPanel.addEventListener('keydown',e=>{if(e.key==='Escape'){wgLock=-1;wgFocus(-1)}});
+function wgRestore(params,type){
+ const id=Number(params.get('wg'));
+ wgGroup.value=String(Number.isInteger(id)&&id>ALL&&id<wgData.length&&type===ALL?id:type);
+ wgPair.value=['1','2'].includes(params.get('pairing'))?params.get('pairing'):'0';
+ wgRowBase=params.get('base')==='row';
+ wgOpen(params.get('view')==='wages'||params.get('wages')==='1');
+}
+function wgSave(params,view){
+ if($('wageBody').hidden)return;
+ if(view!=='wages')params.set('wages','1');
+ if(+wgGroup.value>ALL)params.set('wg',wgGroup.value);
+ if(+wgPair.value)params.set('pairing',wgPair.value);
+ if(wgRowBase)params.set('base','row');
+}
+
 mountMatrix();mobile.addEventListener('change',layout);layout();
 
 // Use one-based positions in the published order. Question codes are survey IDs.
@@ -1809,7 +2047,8 @@ function writeSelection(view){
  }
  const hasGroup=ciToggle.checked||currentSegment||compareToggle.checked||chosenFilters().length;
  const natural=open?'answers':rows.length?'matrix':hasGroup?'groups':'top';
- if(view!==natural&&params.size)params.set('view',view);
+ wgSave(params,view);
+ if(view!==natural&&(params.size||view==='wages'))params.set('view',view);
  const url=new URL(location.href);
  url.hash=params.size?'v=3&'+params.toString():'';
  if(url.href!==location.href)history.replaceState(history.state,'',url);
@@ -1865,8 +2104,10 @@ function restoreSelection(){
   const line=index('line',compared.length);
   if(by>=0&&line>=0)lockCurve(line);
 
+  wgRestore(params,type);
   const view=params.get('view');
   if(view==='top'||!hash)window.scrollTo(0,0);
+  else if(view==='wages')wgPanel.scrollIntoView();
   else if(view==='groups')$('segments').scrollIntoView();
   else if(view==='matrix')itemPanel.closest('section').scrollIntoView();
   else if(view==='proof')$('proof').scrollIntoView();
