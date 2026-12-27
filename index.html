@@ -457,6 +457,26 @@ footer a.source:focus:not(:focus-visible){outline:0}
  #historyPlot .leader{transition:opacity .12s ease-out}
  #historyPlot.shifting .leader{opacity:0;transition:none}
 }
+#scaleBox{position:relative;--toolWidth:28px;margin:10px 0 8px}
+#scaleBox #scales{display:grid;gap:3px;margin:0}
+#scaleBox #scales button.axis{margin:0}
+#scaleBox.mappable #scales button.axis{padding-left:calc(var(--toolWidth) + 4px)}
+#axisTools:not([hidden]){display:grid;position:absolute;inset:0 auto 0 0;z-index:2;width:var(--toolWidth);grid-template-rows:repeat(var(--total),1fr);gap:3px;pointer-events:none}
+.axisMove{display:grid;place-items:center;grid-column:1;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#116965;border-radius:5px;position:relative}
+.axisMove svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;fill:none;pointer-events:none}
+@media(hover:hover){.axisMove:hover{background:#e4eee8}}
+.axisMove:focus-visible{outline-offset:-1px;outline-color:#855015!important}
+.axisMove[aria-pressed=true],.axisMove.dragging{background:#126b67;color:#fff;z-index:5}
+.axisMove.dragging{cursor:grabbing;box-shadow:0 2px 6px #3d332333}
+#scaleBox.choosing #scales button.axis:hover,#scaleBox #scales button.axis.destination{background:#dfede5;border-radius:5px}
+#scaleBox.choosing{user-select:none;-webkit-user-select:none}
+#scaleBox.choosing #scales button.axis.destination .axisName{color:#095c54}
+#scaleBox .moveHint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container(max-width:370px){
+ #scaleBox.mappable #scales button.axis{padding-left:27px;gap:3px;grid-template-columns:6em 5.85em minmax(0,1fr) 5.85em 7px;letter-spacing:-.025em}
+ #scaleBox.mappable #scales .steps{gap:2px}
+ #scaleBox.mappable #scales .steps b{padding-inline:1px}
+}
 </style>
 <main><header><span>2026년 입법·정책 현안조사</span><span>전국 6,084명</span></header>
 <h1>한국인의 10가지 정치성향</h1>
@@ -464,7 +484,7 @@ footer a.source:focus:not(:focus-visible){outline:0}
 <div id="wrap"><div id="stage">
 <div id="chartModes" role="group" aria-label="유형 차트 전환">
 <button id="toShares" aria-controls="map">유형별 비율</button>
-<button id="toPositions" aria-controls="plane">두 축 비교</button>
+<button id="toPositions" aria-controls="plane">유형별 위치</button>
 <div id="pairChoices" hidden><label>가로 <select id="horizontalChoice"></select></label><label>세로 <select id="verticalChoice"></select></label></div>
 </div>
 <div id="plane" hidden>
@@ -478,7 +498,16 @@ footer a.source:focus:not(:focus-visible){outline:0}
 
 <aside id="detail" aria-live="polite"><div class="flex profileTop"><h2 id="name"></h2></div>
 <div id="slogan"></div><div id="pct"></div>
-<div id="info"><div><div class="axisTitle"><h3 id="axisHeading">이 유형의 정체성</h3><button type="button" class="axisHelp" popovertarget="axisGuide" aria-label="축 점수와 응답률 설명, 5단계 범례" aria-controls="axisGuide"><span aria-hidden="true">i</span></button></div><div id="scales"></div></div><div id="profile"><div class="flex"><h3>성별·연령별 구성</h3></div><div id="pyramid"></div><p id="ageNote" class="sub"></p></div></div></aside>
+<div id="info"><div><div class="axisTitle"><h3 id="axisHeading">이 유형의 정체성</h3><button type="button" class="axisHelp" popovertarget="axisGuide" aria-label="축 점수와 응답률 설명, 5단계 범례" aria-controls="axisGuide"><span aria-hidden="true">i</span></button></div><div id="scaleBox">
+ <div id="axisTools" hidden>
+  <button type="button" id="moveX" class="axisMove" aria-controls="historyPlot" aria-describedby="moveHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M8 6l-6 6 6 6m8-12 6 6-6 6"/></svg></button>
+  <button type="button" id="moveY" class="axisMove" aria-controls="historyPlot" aria-describedby="moveHelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M6 8l6-6 6 6M6 16l6 6 6-6"/></svg></button>
+ </div>
+ <div id="scales"></div>
+ <span class="moveHint" id="moveHelp">화살표를 다른 축으로 끌거나, 화살표를 누르고 원하는 축을 선택하세요. 위아래 방향키로 이동한 뒤 Enter로 적용하거나 Esc로 취소할 수 있습니다.</span>
+ <span class="moveHint" id="moveStatus" role="status"></span>
+</div>
+</div><div id="profile"><div class="flex"><h3>성별·연령별 구성</h3></div><div id="pyramid"></div><p id="ageNote" class="sub"></p></div></div></aside>
 <div id="proof" class="web"><div id="contrasts" hidden></div><details id="joint"><summary>세 응답을 함께 고른 비율 보기</summary><div id="jointBody"><div><h3 id="evidenceHeading">응답 조합</h3><div id="evidence"></div></div><p id="reading" class="read"></p></div></details></div></div>
 <section class="line" id="answers" aria-labelledby="answerTitle">
 <div class="heading">
@@ -824,9 +853,10 @@ function showMode(mode,animate=false) {
  alternate.hash='v='+(short.length===4?'3':'4')+(tree?'':'&chart='+sharedX+sharedY);
  other.href=alternate.href;
  chartMode=tree?'tree':pair;
- if(tree)return;
+ if(tree){syncHandles(true);return}
  plotX=plotDimensions[pair[0]];plotY=plotDimensions[pair[1]];
  hChoice.value=plotX.j;vChoice.value=plotY.j;
+ syncHandles(false);
  grid.setAttribute('aria-label','가로 '+plotX.title+(plotX.rate?'(%)':' 점수')+', 세로 '+plotY.title+(plotY.rate?'(%)':' 점수'));
  grid.classList.toggle('rateY',!!plotY.rate);
  $('planeNote').textContent='원의 면적은 유형별 비율에 비례합니다. '+(plotX.rate||plotY.rate?'계엄 긍정률은 각 유형에서 비상계엄 선포를 잘한 일로 평가한 비율입니다. 다른 축은 100점 만점입니다.':'두 축은 각각 100점 만점이며 유형이 분포한 구간을 확대했습니다.');
@@ -933,6 +963,116 @@ function arrangeLabels(){
  grid.insertAdjacentHTML('afterbegin','<svg class="leader" aria-hidden="true">'+lines.join('')+'</svg>');
 }
 new ResizeObserver(arrangeLabels).observe(grid);
+// Move either chart dimension without turning the score buttons into drag targets.
+const scaleBox=$('scaleBox'),axisTools=$('axisTools'),scoreRows=$('scales');
+const controls=[{button:$('moveX'),menu:hChoice,label:'가로축'},{button:$('moveY'),menu:vChoice,label:'세로축'}];
+axisTools.style.setProperty('--total',short.length);
+let armed=null,gesture=null,preview=-1;
+function previewRow(index){
+ preview=index;
+ Array.from(scoreRows.children).forEach((row,i)=>row.classList.toggle('destination',i===index));
+}
+function resetMove(){
+ if(gesture){
+  const {button}=gesture.control;
+  button.style.transform='';
+  button.classList.remove('dragging');
+  if(button.hasPointerCapture(gesture.id))button.releasePointerCapture(gesture.id);
+ }
+ gesture=armed=null;
+ previewRow(-1);
+ scaleBox.classList.remove('choosing');
+ for(const c of controls)c.button.setAttribute('aria-pressed','false');
+ $('moveStatus').textContent='';
+}
+function syncHandles(tree){
+ resetMove();
+ axisTools.hidden=tree;
+ scaleBox.classList.toggle('mappable',!tree);
+ if(tree)return;
+ for(const {button,menu,label} of controls){
+  button.style.gridRow=Number(menu.value)+1;
+  button.title=label+' · '+short[menu.value]+' — 다른 축으로 끌어 옮기기';
+  button.setAttribute('aria-label',label+' 변경, 현재 '+short[menu.value]);
+ }
+}
+function assignRow(control,index){
+ resetMove();
+ if(index<0||index>=short.length||index===Number(control.menu.value))return;
+ control.menu.value=String(index);
+ control.menu.dispatchEvent(new Event('change',{bubbles:true}));
+ $('moveStatus').textContent='가로축 '+short[hChoice.value]+', 세로축 '+short[vChoice.value];
+}
+function rowAt(x,y){
+ const r=scoreRows.getBoundingClientRect();
+ if(x<r.left-12||x>r.right+12||y<r.top||y>r.bottom)return -1;
+ return Math.min(short.length-1,Math.floor((y-r.top)*short.length/r.height));
+}
+for(const c of controls){
+ const b=c.button;
+ let ignoreClick=false;
+ b.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||gesture)return;
+  ignoreClick=false;
+  b.setPointerCapture(e.pointerId);
+  gesture={id:e.pointerId,control:c,x:e.clientX,y:e.clientY,moved:false};
+ };
+ b.onpointermove=e=>{
+  if(!gesture||gesture.id!==e.pointerId)return;
+  const dy=e.clientY-gesture.y,dx=e.clientX-gesture.x;
+  if(!gesture.moved&&Math.hypot(dx,dy)<4)return;
+  gesture.moved=true;
+  ignoreClick=true;
+  if(armed)armed.button.setAttribute('aria-pressed','false');
+  armed=null;
+  b.classList.add('dragging');
+  scaleBox.classList.add('choosing');
+  const index=rowAt(e.clientX,e.clientY);
+  previewRow(index);
+  const box=scoreRows.getBoundingClientRect(),step=(box.height+3)/short.length;
+  const origin=Number(c.menu.value);
+  b.style.transform='translateY('+Math.max(-origin*step,Math.min((short.length-1-origin)*step,dy))+'px)';
+ };
+ b.onpointerup=e=>{
+  if(!gesture||gesture.id!==e.pointerId)return;
+  if(gesture.moved)assignRow(c,rowAt(e.clientX,e.clientY));
+  else gesture=null;
+ };
+ b.onlostpointercapture=b.onpointercancel=e=>{if(gesture?.id===e.pointerId)resetMove()};
+ b.onclick=e=>{
+  if(e.detail&&ignoreClick){ignoreClick=false;return}
+  if(armed){
+   if(armed!==c)assignRow(armed,Number(c.menu.value));
+   else if(preview>=0)assignRow(c,preview);
+   else resetMove();
+   return;
+  }
+  armed=c;
+  scaleBox.classList.add('choosing');
+  b.setAttribute('aria-pressed','true');
+  $('moveStatus').textContent=c.label+'으로 사용할 항목을 선택하세요.';
+ };
+ b.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  if(armed!==c){resetMove();b.click()}
+  const from=preview<0?Number(c.menu.value):preview;
+  const to=e.key==='Home'?0:e.key==='End'?short.length-1:from+(e.key==='ArrowUp'?-1:1);
+  previewRow(Math.max(0,Math.min(short.length-1,to)));
+  $('moveStatus').textContent=short[preview]+', Enter로 적용';
+ };
+}
+scoreRows.addEventListener('click',e=>{
+ if(!armed)return;
+ const row=e.target.closest('.axis');
+ if(!row)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ assignRow(armed,Array.from(scoreRows.children).indexOf(row));
+},true);
+document.addEventListener('pointerdown',e=>{if(armed&&!scaleBox.contains(e.target))resetMove()},true);
+document.addEventListener('focusin',e=>{if(armed&&!scaleBox.contains(e.target))resetMove()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(gesture||armed))resetMove()});
+window.addEventListener('blur',resetMove);
 function toggleGroup(i,move){pick(i===selected?ALL:i,move)}
 function nationwideFacts(){
  const labels=['비상계엄 선포는 잘한 일','윤석열 탄핵은 잘못한 일','상황에 따라 독재가 더 나을 수 있다'];
