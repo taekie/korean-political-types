@@ -408,12 +408,18 @@ footer a.source:focus:not(:focus-visible){outline:0}
 .positionDot.near .plotLabel:before{display:inline-block}
 #historyPlot .leader{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;overflow:visible}
 #historyPlot .leader line{stroke-width:1;opacity:.65}
-.axisName{display:block;font-weight:690;color:#39332e;font-size:13px}
-#scales .axis{align-items:end}
+#scales button.axis{
+ grid-template-columns:6.25em 6.1em minmax(0,1fr) 6.1em 10px;
+ gap:clamp(4px,1.4cqw,9px);align-items:center;white-space:nowrap;
+ font-size:clamp(11px,3.12cqw,13px);line-height:23px;padding-block:6px
+}
+#scales .axisName{font-size:inherit;font-weight:690;color:#39332e;text-align:left}
+#scales .steps{grid-template-columns:repeat(5,1fr);gap:clamp(2px,.65cqw,3px)}
+#scales .steps b{min-width:max-content;width:100%;padding-inline:3px;font-size:clamp(11px,3.15cqw,13px)}
 #scales .axis:after{line-height:23px}
-#scales .axis>span{line-height:23px}
-#scales .axis>span:first-child{font-weight:400}
-#scales .axis>span:first-child .axisName{line-height:20px}
+@container(max-width:360px){
+ #scales button.axis{grid-template-columns:6em 6em minmax(0,1fr) 6em 7px;gap:3px;letter-spacing:-.025em}
+}
 @container(max-width:560px){
  #pairChoices{margin:5px 0 0;width:100%}
  #plane,#pointRead,#chartModes button{font-size:13px}
@@ -956,7 +962,7 @@ function pick(i,move=false){
   const hint=axis[j][1]+' '+value+(share?'':'점')+' · '+levels[level]+(i===ALL?'':' (전국 '+(share?pct(D.avg[j]):fmt(D.avg[j])+'점')+')');
   const detail=share?' · 계엄 비판 '+pct(Q[j][0].p[i][1]):'';
   const steps=levels.map((_,k)=>k===level?'<b class="lv'+k+'">'+value+'</b>':'<i></i>').join('');
-  return '<button class="axis" aria-label="'+topic[j]+' · '+hint+detail+' · 실제 응답 보기" title="'+hint+detail+'"><span><small class="axisName">'+topic[j]+'</small>'+left+'</span><span class="steps">'+steps+'</span><span>'+axis[j][1]+'</span></button>'
+  return '<button class="axis" aria-label="'+topic[j]+' · '+hint+detail+' · 실제 응답 보기" title="'+hint+detail+'"><small class="axisName">'+topic[j]+'</small><span>'+left+'</span><span class="steps">'+steps+'</span><span>'+axis[j][1]+'</span></button>'
  }).join('');
  document.querySelectorAll('#scales button').forEach((b,j)=>b.onclick=()=>browse(selected,j));
  document.querySelectorAll('.fact.link').forEach((b,j)=>b.onclick=()=>goCode(selected===ALL?overview[j]:G[selected].facts[j].key));
