@@ -387,32 +387,36 @@ footer a.source:focus:not(:focus-visible){outline:0}
 #historyPlot i{position:absolute;font-style:normal}
 #historyPlot .vertical i{top:calc(100% + 6px);transform:translateX(-50%)}
 #historyPlot .horizontal i{right:calc(100% + 8px);transform:translateY(-50%)}
-#plane .marketEnd{font-weight:660;margin-top:-36px;position:relative;display:table;background:#fff9f2ed;margin-left:38px;padding:1px 3px}
-#plane .historyEnd{margin-top:44px;padding:0 2px 0 26px}
+#plane .pastEnd{font-weight:660;margin-top:-36px;position:relative;display:table;background:#fff9f2ed;margin-left:38px;padding:1px 3px}
+#plane .economyEnd{margin-top:44px;padding:0 2px 0 26px}
 #pointRead{font-weight:600;margin:14px 0 3px;font-size:14px}
 #plane .sub{font-size:13px}
 .positionDot{--diam:calc(clamp(24px,4.05cqw,34px) * var(--size));position:absolute;display:grid;place-items:center;width:var(--diam);height:var(--diam);transform:translate(-50%,-50%);border-radius:50%;z-index:1}
 .positionDot .disc{width:100%;height:100%;background:color-mix(in srgb,var(--dot) 82%,transparent);border:1.5px solid color-mix(in srgb,var(--edge) 60%,var(--dot));border-radius:50%}
 .positionDot .plotLabel{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:4px 2px;font-size:clamp(13px,1.96cqw,17px);font-weight:680;line-height:1.3;letter-spacing:-.02em;background:#fff9f2de;border-radius:3px}
 .positionDot small{font-size:.88em;font-weight:500;color:#655b50;margin-left:1px}
-.positionDot[data-id="1"] .plotLabel,.positionDot[data-id="6"] .plotLabel{top:-2px;left:50%;transform:translate(-50%,-100%)}
-.positionDot[data-id="2"] .plotLabel{top:70%;margin-top:-4px;transform:translateY(-100%)}
-.positionDot[data-id="7"] .plotLabel{top:30%;margin-top:4px;margin-left:6px;transform:none}
-.positionDot:is([data-id="8"],[data-id="9"]) .plotLabel{left:auto;right:calc(100% + 5px)}
+.positionDot:is([data-id="1"],[data-id="3"],[data-id="9"]) .plotLabel{left:auto;right:calc(100% + 4px)}
+.positionDot:is([data-id="0"],[data-id="2"]) .plotLabel{top:-2px;left:50%;transform:translate(-50%,-100%)}
+.positionDot[data-id="0"] .plotLabel{transform:translate(-38%,-100%)}
+.positionDot[data-id="2"] .plotLabel{top:-5px;transform:translate(-65%,-100%)}
+.positionDot[data-id="7"] .plotLabel{left:calc(100% + 7px);top:45%}
+.positionDot[data-id="8"] .plotLabel{top:calc(100% + 2px);left:50%;transform:translateX(-50%)}
+.positionDot[data-id="8"] .plotLabel{transform:translateX(-78%)}
 .positionDot:is(:hover,[aria-pressed=true],:focus-visible) .disc{border:3px solid #453b31}
 .positionDot[aria-pressed=true] .plotLabel{font-weight:850;color:#251e18;background:color-mix(in srgb,var(--dot) 19%,#fff9f2);border-radius:3px;text-shadow:none}
 .positionDot:focus-visible{outline-color:#81521d!important}
 @container(max-width:560px){
+ .positionDot[data-id="4"] .plotLabel{top:calc(100% + 2px);left:50%;transform:translateX(-50%)}
+ .positionDot[data-id="6"] .plotLabel{left:50%;top:-2px;transform:translate(-50%,-100%)}
+ .positionDot[data-id="2"] .plotLabel{top:-4px;transform:translate(-52%,-100%)}
  #plane,#pointRead,#chartModes button{font-size:13px}
  #plane .sub,#plane .meanKey{font-size:12px}
  #historyPlot{margin-left:22px;height:408px}
  #historyPlot .plotLine{font-size:11px}
  #historyPlot .horizontal i{right:calc(100% + 4px)}
  .positionDot .plotLabel{font-size:12px;left:calc(100% + 3px)}
- .positionDot[data-id="1"] .plotLabel{left:50%;transform:translate(-47%,-100%)}
- .positionDot[data-id="6"] .plotLabel{left:100%;transform:translate(-87%,-100%)}
- #plane .historyEnd{padding-left:0}
- #plane .marketEnd{margin-left:26px}
+ #plane .economyEnd{padding-left:0}
+ #plane .pastEnd{margin-left:26px}
  #pointRead{font-size:12px}
 }
 @container(max-width:358px){
@@ -422,15 +426,23 @@ footer a.source:focus:not(:focus-visible){outline:0}
 .print #chartModes{display:none}
 
 .positionDot::before{content:'';position:absolute;inset:-5px}
-.positionDot[data-id="2"]::before{bottom:6px}
-.positionDot[data-id="7"]::before{top:5px}
-.positionDot[data-id="5"] .plotLabel{transform:translateY(-70%)}
+.positionDot[data-id="2"]::before{right:6px}
+.positionDot[data-id="7"]::before{left:5px}
 #historyPlot .positionDot:focus-visible{outline-offset:1px}
-
 #historyPlot .positionDot:is(:hover,:focus-visible,[aria-pressed=true]){z-index:2}
 @container(max-width:560px){
  #historyPlot .positionDot{--diam:calc(23px * var(--size))}
- #historyPlot .positionDot[data-id="1"] .plotLabel{top:-4px}
+ .positionDot[data-id="0"] .plotLabel{transform:translate(-26%,-100%)}
+ .positionDot[data-id="8"] .plotLabel{transform:translateX(-81%)}
+}
+@container(max-width:440px){
+ .positionDot:is([data-id="1"],[data-id="3"]) .plotLabel{white-space:normal;width:74px;text-align:right;line-height:1.25}
+ .positionDot[data-id="7"] .plotLabel{left:calc(100% + 4px)}
+
+ .positionDot[data-id="7"] .plotLabel{top:39%}
+ .positionDot[data-id="9"] .plotLabel{top:38%}
+ #plane .pastEnd{font-size:12px;margin-top:-23px}
+ #plane .economyEnd{margin-top:31px}
 }
 </style>
 <main><header><span>2026년 입법·정책 현안조사</span><span>전국 6,084명</span></header>
@@ -439,12 +451,12 @@ footer a.source:focus:not(:focus-visible){outline:0}
 <div id="wrap"><div id="stage">
 <div id="chartModes" role="group" aria-label="유형 차트 전환"><button id="toPositions" aria-pressed="true" aria-controls="plane">역사와 경제</button><button id="toShares" aria-pressed="false" aria-controls="map">유형별 비율</button></div>
 <div id="plane">
-<div class="posRow"><span>↑ 복지·노동 보호</span><span class="meanKey">전국 평균</span></div>
-<div id="historyPlot" role="group" aria-label="유형별 민주화 이전 정권 평가와 경제·노동 평균 점수" aria-describedby="planeNote"></div>
-<div class="marketEnd">↓ 시장 자율</div>
-<div class="posRow historyEnd"><span>← 민주화 이전 정권 비판</span><span>민주화 이전 정권 긍정 →</span></div>
+<div class="posRow"><span>↑ 민주화 이전 권위주의 정권 비판</span><span class="meanKey">전국 평균</span></div>
+<div id="historyPlot" role="group" aria-label="유형별 경제·노동과 민주화 이전 정권 평가 평균 점수" aria-describedby="planeNote"></div>
+<div class="pastEnd">↓ 민주화 이전 권위주의 정권 긍정</div>
+<div class="posRow economyEnd"><span>← 복지·노동 보호</span><span>시장 자율 →</span></div>
 <p id="pointRead"></p>
-<p class="sub" id="planeNote">원의 면적은 유형별 비율에 비례합니다. 두 축 모두 100점 만점이며 세로축은 35~70점 구간을 확대했습니다.</p>
+<p class="sub" id="planeNote">원의 면적은 유형별 비율에 비례합니다. 두 축 모두 100점 만점이며 가로축은 35~70점 구간을 확대했습니다.</p>
 </div>
 <div id="map" aria-label="열 가지 정치 유형" hidden></div>
 </div>
@@ -718,7 +730,8 @@ const tileColor=G.map(g=>g.tag[3]);
 let selected=ALL;
 // Weighted means for the same respondents and clusters as the six-axis table.
 const plane=$('plane'), grid=$('historyPlot');
-const yPosition=v=>(70-v)*100/35;
+// Welfare scores rise toward the left. Approval of past regimes rises downward.
+const xPosition=welfare=>(70-welfare)*100/35;
 function showMode(tree) {
  $('map').hidden=!tree;
  plane.hidden=tree;
@@ -729,18 +742,18 @@ $('toPositions').onclick=()=>showMode(false);
 $('toShares').onclick=()=>showMode(true);
 function pointDetails(i) {
  const g=groups[i];
- $('pointRead').textContent=g.tag[0]+'　옛 정권 긍정 '+fmt(g.axes[4])+'점 · 복지·노동 보호 '+fmt(g.axes[0])+'점';
+ $('pointRead').textContent=g.tag[0]+'　복지·노동 보호 '+fmt(g.axes[0])+'점 · 옛 정권 긍정 '+fmt(g.axes[4])+'점';
 }
 function positionPlot(){
- const xGuides=[0,20,40,60,80,100],yGuides=[35,40,45,50,55,60,65,70];
- const vertical=xGuides.map(x=>'<span class="plotLine vertical" style="left:'+x+'%"><i>'+x+'</i></span>').join('');
- const horizontal=yGuides.map(y=>'<span class="plotLine horizontal" style="top:'+yPosition(y)+'%"><i>'+y+'</i></span>').join('');
- const averages='<span class="plotLine vertical avgLine" style="left:'+D.avg[4]+'%"></span><span class="plotLine horizontal avgLine" style="top:'+yPosition(D.avg[0])+'%"></span>';
+ const xGuides=[70,65,60,55,50,45,40,35],yGuides=[0,20,40,60,80,100];
+ const vertical=xGuides.map(x=>'<span class="plotLine vertical" style="left:'+xPosition(x)+'%"><i>'+x+'</i></span>').join('');
+ const horizontal=yGuides.map(y=>'<span class="plotLine horizontal" style="top:'+y+'%"><i>'+y+'</i></span>').join('');
+ const averages='<span class="plotLine vertical avgLine" style="left:'+xPosition(D.avg[0])+'%"></span><span class="plotLine horizontal avgLine" style="top:'+D.avg[4]+'%"></span>';
  grid.innerHTML='<div aria-hidden="true">'+vertical+horizontal+averages+'</div>'+G.map((g,i)=>{
   // Area scales with the unrounded weighted share. The base diameter represents 10%.
   const size=Math.sqrt(g.r/10);
-  const label=g.tag[0]+' '+pct(g.r)+' · 민주화 이전 정권 긍정 '+fmt(g.axes[4])+'점 · 복지·노동 보호 '+fmt(g.axes[0])+'점';
-  return '<button type="button" class="positionDot" aria-label="'+label+'" aria-pressed="false" data-id="'+i+'" style="left:'+g.axes[4]+'%;top:'+yPosition(g.axes[0])+'%;--size:'+size+';--dot:'+tileColor[i]+';--edge:'+rim[i]+'"><span class="disc"></span><span class="plotLabel">'+g.tag[0]+' <small>'+pct(g.r)+'</small></span></button>';
+  const label=g.tag[0]+' '+pct(g.r)+' · 복지·노동 보호 '+fmt(g.axes[0])+'점 · 민주화 이전 정권 긍정 '+fmt(g.axes[4])+'점';
+  return '<button type="button" class="positionDot" aria-label="'+label+'" aria-pressed="false" data-id="'+i+'" style="left:'+xPosition(g.axes[0])+'%;top:'+g.axes[4]+'%;--size:'+size+';--dot:'+tileColor[i]+';--edge:'+rim[i]+'"><span class="disc"></span><span class="plotLabel">'+g.tag[0]+' <small>'+pct(g.r)+'</small></span></button>';
  }).join('');
  grid.querySelectorAll('button').forEach((b,i)=>{
   b.onclick=()=>toggleGroup(i,false);
