@@ -32,7 +32,7 @@
 - [사회·문화와 역사](https://taekie.github.io/korean-political-types/#v=3&chart=20)
 - [유형별 비율 트리맵](https://taekie.github.io/korean-political-types/#v=3&chart=tree)
 - [유형별 여섯 축과 민주주의 응답 비교](https://taekie.github.io/korean-political-types/#v=3&view=matrix)
-- [계엄 긍정 정책 중도와 안보 보수의 민주주의 문항 비교](https://taekie.github.io/korean-political-types/#v=3&type=6&q=E2&compare=8)
+- [계엄 긍정파와 안보 보수의 민주주의 문항 비교](https://taekie.github.io/korean-political-types/#v=3&type=6&q=E2&compare=8)
 - [18~29세 남성의 종교 유무별 유형 분포](https://taekie.github.io/korean-political-types/#v=3&segment=9&by=8)
 
 기본 분류는 `v=3`, 4축 재분류는 `v=4`입니다. `type`과 `compare`는 각 분류의 유형 번호, `q`는 설문 문항 코드입니다. 기본 분류의 `axis`는 기존 링크와의 호환을 위해 역사·정치 5, 경제·노동 1, 사회·문화 2, 외교·안보 3, 권력 견제 4, 비상계엄 평가 6을 유지합니다.
@@ -41,7 +41,7 @@
 
 | 번호 | 유형 | 번호 | 유형 |
 |---|---|---|---|
-| 1 | 노동·복지 진보 | 6 | 계엄 긍정 정책 중도 |
+| 1 | 노동·복지 진보 | 6 | 계엄 긍정파 |
 | 2 | 다수당 주도 진보 | 7 | 친노동 보수 |
 | 3 | 협치 중도 | 8 | 안보 보수 |
 | 4 | 친노동 사회보수 | 9 | 성장 우선 보수 |
