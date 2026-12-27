@@ -367,11 +367,82 @@ footer a.source:focus:not(:focus-visible){outline:0}
 .itemsTable .afterModel tr:first-child th{position:static;text-align:left;padding:16px 0 6px;font-size:14px}
 .itemsTable .afterModel tr:first-child span{position:sticky;left:0;display:inline-block;background:#fff9f2}
 .itemsTable .afterModel small{flex-basis:30px}
+#stage{min-width:0;container-type:inline-size}
+#stage [hidden]{display:none!important}
+#chartModes{display:flex;align-items:center;gap:4px;margin-bottom:13px}
+#chartModes button{background:#f1e8de;color:#514940;padding:6px 15px;border-radius:4px;font-size:14px;font-weight:650}
+#chartModes button:hover{background:#e7daca}
+#chartModes button[aria-pressed=true]{background:#37322d;color:#fff9f2}
+#plane{font-size:14px;line-height:1.35}
+#plane .posRow{display:flex;justify-content:space-between;align-items:baseline;font-weight:660}
+#plane .meanKey{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:470;color:#6b6054}
+.meanKey:before{content:"";width:24px;border-top:1.5px dashed #887966}
+#historyPlot{position:relative;margin:14px 14px 0 28px;height:clamp(420px,56cqw,535px);isolation:isolate}
+#historyPlot .plotLine{position:absolute;pointer-events:none;color:#786e63;font-size:12px}
+#historyPlot .vertical{top:0;bottom:0;border-left:1px solid #e7dfd5}
+#historyPlot .horizontal{left:0;right:0;border-top:1px solid #e7dfd5}
+#historyPlot .avgLine{border-color:#897a69;border-style:dashed;border-width:0}
+#historyPlot .vertical.avgLine{border-left-width:1.5px}
+#historyPlot .horizontal.avgLine{border-top-width:1.5px}
+#historyPlot i{position:absolute;font-style:normal}
+#historyPlot .vertical i{top:calc(100% + 6px);transform:translateX(-50%)}
+#historyPlot .horizontal i{right:calc(100% + 8px);transform:translateY(-50%)}
+#plane .marketEnd{font-weight:660;margin-top:-36px;position:relative;display:table;background:#fff9f2ed;margin-left:38px;padding:1px 3px}
+#plane .historyEnd{margin-top:44px;padding:0 2px 0 26px}
+#pointRead{font-weight:600;margin:14px 0 3px;font-size:14px}
+#plane .sub{font-size:13px}
+.positionDot{--diam:clamp(14px,2.03cqw,19px);position:absolute;display:grid;place-items:center;width:var(--diam);height:var(--diam);transform:translate(-50%,-50%);border-radius:50%;z-index:1}
+.positionDot .disc{width:100%;height:100%;background:var(--dot);border:1px solid color-mix(in srgb,var(--edge) 65%,var(--dot));border-radius:50%}
+.positionDot .plotLabel{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:4px 2px;font-size:clamp(13px,1.96cqw,17px);font-weight:680;line-height:1.3;letter-spacing:-.02em;background:#fff9f2de;border-radius:3px}
+.positionDot small{font-size:.88em;font-weight:500;color:#655b50;margin-left:1px}
+.positionDot[data-id="1"] .plotLabel,.positionDot[data-id="6"] .plotLabel{top:-6px;left:50%;transform:translate(-50%,-100%)}
+.positionDot[data-id="2"] .plotLabel{top:80%;transform:translateY(-100%)}
+.positionDot[data-id="7"] .plotLabel{top:22%;transform:none}
+.positionDot:is([data-id="8"],[data-id="9"]) .plotLabel{left:auto;right:calc(100% + 5px)}
+.positionDot:is(:hover,[aria-pressed=true],:focus-visible) .disc{border:3px solid #453b31}
+.positionDot[aria-pressed=true] .plotLabel{font-weight:850;color:#251e18;background:color-mix(in srgb,var(--dot) 19%,#fff9f2);border-radius:3px;text-shadow:none}
+.positionDot:focus-visible{outline-color:#81521d!important}
+@container(max-width:560px){
+ #plane,#pointRead,#chartModes button{font-size:13px}
+ #plane .sub,#plane .meanKey{font-size:12px}
+ #historyPlot{margin-left:22px;height:408px}
+ #historyPlot .plotLine{font-size:11px}
+ #historyPlot .horizontal i{right:calc(100% + 4px)}
+ .positionDot .plotLabel{font-size:12px;left:calc(100% + 3px)}
+ .positionDot[data-id="1"] .plotLabel{left:0;transform:translate(-39%,-100%)}
+ .positionDot[data-id="6"] .plotLabel{left:100%;transform:translate(-87%,-100%)}
+ #plane .historyEnd{padding-left:0}
+ #plane .marketEnd{margin-left:26px}
+ #pointRead{font-size:12px}
+}
+@container(max-width:358px){
+ .positionDot .plotLabel{font-size:11.5px}
+ #pointRead{font-size:11px}
+}
+.print #chartModes{display:none}
+
+.positionDot::before{content:'';position:absolute;inset:-5px}
+.positionDot[data-id="2"]::before{bottom:-1px}
+.positionDot[data-id="7"]::before{top:-1px}
+.positionDot[data-id="5"] .plotLabel{transform:translateY(-70%)}
+#historyPlot .positionDot:focus-visible{outline-offset:1px}
 </style>
 <main><header><span>2026년 입법·정책 현안조사</span><span>전국 6,084명</span></header>
 <h1>한국인의 10가지 정치성향</h1>
 <p class="intro">46개 문항을 여섯 축으로 묶어 나눈 열 가지 유형</p>
-<div id="wrap"><div id="map" aria-label="열 가지 정치 유형"></div>
+<div id="wrap"><div id="stage">
+<div id="chartModes" role="group" aria-label="유형 차트 전환"><button id="toPositions" aria-pressed="true" aria-controls="plane">역사와 경제</button><button id="toShares" aria-pressed="false" aria-controls="map">유형별 비율</button></div>
+<div id="plane">
+<div class="posRow"><span>↑ 복지·노동 보호</span><span class="meanKey">전국 평균</span></div>
+<div id="historyPlot" role="group" aria-label="유형별 민주화 이전 정권 평가와 경제·노동 평균 점수" aria-describedby="planeNote"></div>
+<div class="marketEnd">↓ 시장 자율</div>
+<div class="posRow historyEnd"><span>← 민주화 이전 정권 비판</span><span>민주화 이전 정권 긍정 →</span></div>
+<p id="pointRead"></p>
+<p class="sub" id="planeNote">각 점은 유형별 평균, %는 전체에서 차지하는 비율입니다. 두 축 모두 100점 만점이며 세로축은 35~70점 구간을 확대했습니다.</p>
+</div>
+<div id="map" aria-label="열 가지 정치 유형" hidden></div>
+</div>
+
 <aside id="detail" aria-live="polite"><div class="flex profileTop"><h2 id="name"></h2></div>
 <div id="slogan"></div><div id="pct"></div>
 <div id="info"><div><div class="axisTitle"><h3 id="axisHeading">이 유형의 정체성</h3><button type="button" class="axisHelp" popovertarget="axisGuide" aria-label="축 점수와 응답률 설명, 5단계 범례" aria-controls="axisGuide"><span aria-hidden="true">i</span></button></div><div id="scales"></div></div><div id="profile"><div class="flex"><h3>성별·연령별 구성</h3></div><div id="pyramid"></div><p id="ageNote" class="sub"></p></div></div></aside>
@@ -639,6 +710,39 @@ const rim=['#0f344d','#064051','#257588','#216657','#9e6418','#b05836','#885132'
 const muted=[.84,.90,.78,.78,.78,.78,.82,.93,.87,.84];
 const tileColor=G.map(g=>g.tag[3]);
 let selected=ALL;
+// Weighted means for the same respondents and clusters as the six-axis table.
+const plane=$('plane'), grid=$('historyPlot');
+const yPosition=v=>(70-v)*100/35;
+function showMode(tree) {
+ $('map').hidden=!tree;
+ plane.hidden=tree;
+ $('toPositions').setAttribute('aria-pressed',!tree);
+ $('toShares').setAttribute('aria-pressed',tree);
+}
+$('toPositions').onclick=()=>showMode(false);
+$('toShares').onclick=()=>showMode(true);
+function pointDetails(i) {
+ const g=groups[i];
+ $('pointRead').textContent=g.tag[0]+'　옛 정권 긍정 '+fmt(g.axes[4])+'점 · 복지·노동 보호 '+fmt(g.axes[0])+'점';
+}
+function positionPlot(){
+ const xGuides=[0,20,40,60,80,100],yGuides=[35,40,45,50,55,60,65,70];
+ const vertical=xGuides.map(x=>'<span class="plotLine vertical" style="left:'+x+'%"><i>'+x+'</i></span>').join('');
+ const horizontal=yGuides.map(y=>'<span class="plotLine horizontal" style="top:'+yPosition(y)+'%"><i>'+y+'</i></span>').join('');
+ const averages='<span class="plotLine vertical avgLine" style="left:'+D.avg[4]+'%"></span><span class="plotLine horizontal avgLine" style="top:'+yPosition(D.avg[0])+'%"></span>';
+ grid.innerHTML='<div aria-hidden="true">'+vertical+horizontal+averages+'</div>'+G.map((g,i)=>{
+  const label=g.tag[0]+' '+pct(g.r)+' · 민주화 이전 정권 긍정 '+fmt(g.axes[4])+'점 · 복지·노동 보호 '+fmt(g.axes[0])+'점';
+  return '<button type="button" class="positionDot" aria-label="'+label+'" aria-pressed="false" data-id="'+i+'" style="left:'+g.axes[4]+'%;top:'+yPosition(g.axes[0])+'%;--dot:'+tileColor[i]+';--edge:'+rim[i]+'"><span class="disc"></span><span class="plotLabel">'+g.tag[0]+' <small>'+pct(g.r)+'</small></span></button>';
+ }).join('');
+ grid.querySelectorAll('button').forEach((b,i)=>{
+  b.onclick=()=>toggleGroup(i,false);
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')pointDetails(i)};
+  b.onpointerleave=()=>pointDetails(selected);
+  b.onfocus=()=>pointDetails(i);
+  b.onblur=()=>pointDetails(selected);
+ });
+}
+positionPlot();
 function toggleGroup(i,move){pick(i===selected?ALL:i,move)}
 function nationwideFacts(){
  const labels=['비상계엄 선포는 잘한 일','윤석열 탄핵은 잘못한 일','상황에 따라 독재가 더 나을 수 있다'];
@@ -705,7 +809,8 @@ function pick(i,move=false){
  pyramid(i);
  $('evidenceHeading').textContent=t[0]+' · 응답 조합';
  markItemGroup(i);
- document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.id===i));
+ pointDetails(i);
+ document.querySelectorAll('.tile,.positionDot').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.id===i));
  $('name').textContent=t[0];$('pct').innerHTML=pct(g.r)+' <span id="n">'+fmt(g.n)+'명</span>';
  $('slogan').textContent=(t[1]+' '+t[2]).trim();
  if(i===ALL)nationwideFacts();else{
@@ -1037,6 +1142,7 @@ function writeSelection(view){
  if(restoring)return;
  const params=new URLSearchParams();
  if(selected!==ALL)params.set('type',G[selected].id);
+ if(plane.hidden)params.set('chart','tree');
  const open=!$('answerBody').hidden;
  if(open){
   if(questionKey)params.set('q',questionKey);
@@ -1074,6 +1180,7 @@ function restoreSelection(){
   }
   const idFor=key=>G.findIndex(g=>g.id===Number(params.get(key)));
   const type=idFor('type')<0?ALL:idFor('type');
+  showMode(params.get('chart')==='tree'||document.body.classList.contains('print'));
   expandAnswers(false);
   pick(type);
   const gaps=$('contrasts').querySelector('details');
@@ -1129,7 +1236,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
  const el=e.target.closest('button,[data-curve],summary');
  if(!el||restoring)return;
- if(el.matches('.tile,.groupHead'))writeSelection('top');
+ if(el.matches('.tile,.groupHead,.positionDot,#chartModes button'))writeSelection('top');
  else if(el.matches('.axisToggle,#foldAxis'))writeSelection('matrix');
  else if(el.matches('#answerTitle,#extraVals,#returnTop,.axis,.fact.link,[data-key],[data-response]'))writeSelection('answers');
  else if(el.matches('#proof summary'))setTimeout(()=>writeSelection('proof'),0);

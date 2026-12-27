@@ -4,6 +4,8 @@
 
 [국회입법조사처 2026년 입법·정책 현안조사](https://www.nars.go.kr/news/view.do?cmsCode=CM0061&brdSeq=50134) 응답자 6,084명을 46개 문항과 여섯 축으로 분류했습니다. 유형과 이름은 이 시각화를 위한 탐색적 분석 결과이며 조사기관의 공식 분류와는 별개입니다.
 
+첫 화면의 가로축은 민주화 이전 정권 평가, 세로축은 경제·노동 점수입니다. 점은 열 유형 각각의 가중 평균이고 점선은 전국 평균입니다. 세로축은 35~70점 구간을 확대했습니다. 두 축은 기존 여섯 축에서 선택했으며, 좌표가 가까운 유형도 외교·안보 등 다른 축에서 차이가 날 수 있습니다.
+
 ## 분류 기준
 
 경제·노동 17문항, 평등권 14문항, 외교·안보 5문항, 권력 견제 6문항, 민주화 이전 정권 평가 3문항의 다섯 축에 12·3 비상계엄 평가(C43)를 더했습니다. 각 축의 가중 분산을 1로 맞추고 가중 K-평균으로 열 개 군집을 구했습니다. 비율은 조사 가중치를 적용했고 인원은 실제 응답자 수입니다.
@@ -17,6 +19,8 @@
 
 ## 선택한 화면 공유하기
 
+- [역사와 경제에서 본 친노동 보수](https://taekie.github.io/korean-political-types/#v=3&type=7)
+- [유형별 비율 트리맵](https://taekie.github.io/korean-political-types/#v=3&chart=tree)
 - [유형별 여섯 축과 민주주의 응답 비교](https://taekie.github.io/korean-political-types/#v=3&view=matrix)
 - [계엄 긍정 정책 중도와 안보 보수의 민주주의 문항 비교](https://taekie.github.io/korean-political-types/#v=3&type=6&q=E2&compare=8)
 - [18~29세 남성의 종교 유무별 유형 분포](https://taekie.github.io/korean-political-types/#v=3&segment=9&by=8)
