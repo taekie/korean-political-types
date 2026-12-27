@@ -49,7 +49,7 @@ aside{border-top:4px solid #7c3235;padding-top:11px}#slogan{font-size:18px;line-
 #explain{margin-top:15px}.end{margin-top:10px}
 @media(min-width:1200px){
  #charts{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,2.3vw,35px)}
- .qplot:not(.wide)+.qplot.wide:not(:has(+.wide)){grid-column:span 2}
+ .qplot.wide{grid-column:span 2}
  .qplot .qhead{flex-direction:column;align-items:flex-start;gap:2px}
  .qplot .answercol{padding-inline:3px}
  .qplot .choice{text-wrap:balance}
@@ -178,6 +178,19 @@ header,footer,details,.line,#detail,#detail #info,#detail #profile,#proof,
 #matrix .avg{padding-top:12px}
 #proof{padding-top:6px}
 #answers{--mean:#5f5a54}
+#answers .scale .answercol{padding:0;white-space:nowrap;font-size:13px}
+#answers .scale .ours,#answers .scale .comparison{font-size:14px}
+#answers .scale .national{font-size:13px}
+#answers .scale .national:before{content:none}
+#answers .scale .unit{font-size:10px}
+#answers .scale .answercol .moreinfo{font-size:11px;letter-spacing:-.03em;font-weight:400}
+#answers .scale .scaleNote{margin-top:6px}
+#answers .scale .ratesides span{max-width:49%;text-wrap:balance}
+@media(max-width:365px){
+ #answers .scale .ours,#answers .scale .comparison,#answers .scale .national{font-size:12px}
+ #answers .scale .unit{font-size:9px}
+ #answers .scale .answercol .moreinfo{font-size:10px}
+}
 #answers .selectors{grid-template-columns:1fr 1fr 1.15fr}
 #answers .versus{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;font-weight:620;color:#51483f}
 #answers .versus select{flex:1;color:#242321;font-weight:400}
@@ -521,17 +534,19 @@ function block(q,i,r){
  if(qtext.includes('?-'))qtext=qtext.replace(/\?-\d+\. /,'?　');
  if(n===2&&qtext.includes(' / '))qtext=qtext.split(q.choices[0].slice(0,11))[0].trim().replace(/니까\.$/,'니까?');
  if(!qtext||qtext.includes(' / ')&&n===2)qtext='두 의견 중 어느 쪽에 더 가까우십니까?';
- const wide=n>5,scored=q.score!==null;
- const min=n===11?565:n===8?745:n===5?350:n===3?335:0;
+ const wide=n===8,scale=n===11,scored=q.score!==null;
+ const min=scale?0:wide?745:n===5?350:n===3?335:0;
  function rateRow(g,a,cls){
   if(g<0)return '';
   const rate=pct(q.p[g][a]),amount=fmt(q.n[g][a])+'명';
-  return '<div class="'+cls+'" aria-label="'+groups[g].tag[0]+' '+rate+' '+amount+'">'+rate+'<span class="moreinfo">'+amount+'</span></div>';
+  const value=scale?rate.replace('%','<span class="unit">%</span>'):rate;
+  const count=scale?fmt(q.n[g][a]):amount;
+  return '<div class="'+cls+'" aria-label="'+groups[g].tag[0]+' '+rate+' '+amount+'">'+value+'<span class="moreinfo">'+count+'</span></div>';
  }
  const series=answerSeries(i,r);
- const labels=q.choices.map((s,a)=>'<div class="answercol" style="grid-row:span '+(series.length+2)+'"><div class="choice"><span>'+(n===11?a:s)+'</span></div>'+series.map(t=>rateRow(t.id,a,t.cls)).join('')+'<div class="moreinfo">'+(scored?'배점 '+fmt(q.score[a])+'점':'')+'</div></div>').join('');
+ const labels=q.choices.map((s,a)=>'<div class="answercol" style="grid-row:span '+(series.length+2)+'"><div class="choice"><span>'+(n===11?a:s)+'</span></div>'+series.map(t=>rateRow(t.id,a,t.cls)).join('')+'<div class="moreinfo">'+(scored?(scale?'':'배점 ')+fmt(q.score[a])+'점':'')+'</div></div>').join('');
  const caption=scored?'<small>문항 평균　'+scoreText(q.avg,series)+'</small>':'';
- return '<article class="qplot'+(wide?' wide':'')+'" id="plot-'+q.key+'"><div class="qhead"><h3><em>'+q.key+'</em>'+topics[q.key]+'</h3>'+caption+'</div><p class="wording">'+qtext+'</p><div class="hscroll"><div class="plotarea" style="min-width:'+min+'px;--count:'+n+'"><svg class="curve" aria-hidden="true"></svg><div class="choicegrid">'+labels+'</div>'+(n===11?'<div class="ratesides"><span>'+q.choices[0]+'</span><span>'+q.choices[10]+'</span></div>':'')+'</div></div></article>'
+ return '<article class="qplot'+(wide?' wide':scale?' scale':'')+'" id="plot-'+q.key+'"><div class="qhead"><h3><em>'+q.key+'</em>'+topics[q.key]+'</h3>'+caption+'</div><p class="wording">'+qtext+'</p><div class="hscroll"><div class="plotarea" style="min-width:'+min+'px;--count:'+n+'"><svg class="curve" aria-hidden="true"></svg><div class="choicegrid">'+labels+'</div>'+(n===11?'<div class="ratesides"><span>'+q.choices[0]+'</span><span>'+q.choices[10]+'</span></div><div class="moreinfo scaleNote">응답률 아래는 인원(명)'+(scored?', 마지막 줄은 배점(점)입니다.':'입니다.')+'</div>':'')+'</div></div></article>'
 }
 function fill(){
  const i=who.selectedIndex,j=which.selectedIndex,items=Q[j],r=+against.value;
