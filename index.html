@@ -446,6 +446,7 @@ function referenceOptions(i,preferred){
 function goCode(key){
  const j=Q.findIndex(arr=>arr.some(q=>q.key===key));browse(selected,j,Q[j].findIndex(q=>q.key===key));
 }
+let questionKey='';
 function jump(k){
  const bar=answers.querySelector('.heading');
  const inset=getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0;
@@ -460,11 +461,13 @@ function expandAnswers(open){
 }
 answerTitle.onclick=()=>{
  const wasAbove=answers.getBoundingClientRect().top<0;
+ questionKey='';
  const open=$('answerBody').hidden;
  expandAnswers(open);
  if(wasAbove||open&&answerTitle.getBoundingClientRect().top>innerHeight*.55)jump(0);
 };
 function browse(i,j,k=0){
+ questionKey=Q[j][k].key;
  which.selectedIndex=j;
  if(i!==selected)pick(i);
  else if(!$('answerBody').hidden)fill();
@@ -592,8 +595,8 @@ function syncAnswers(i){
 }
 who.onchange=()=>pick(who.selectedIndex);
 against.onchange=refreshAnswers;
-which.onchange=()=>{fill();jump(0)};
-$('returnTop').onclick=()=>{answerTitle.focus({preventScroll:true});jump(0)};
+which.onchange=()=>{questionKey='';fill();jump(0)};
+$('returnTop').onclick=()=>{questionKey='';answerTitle.focus({preventScroll:true});jump(0)};
 const chartObserver=new ResizeObserver(()=>paintAll());chartObserver.observe($('charts'));window.addEventListener('resize',paintAll);
 
 const demography=[[[36,42,46,41,36,21,73,60,60,78,45,39],[6.655753583916488,7.552080717344463,8.30179060758534,6.666160556223338,6.132563903639247,3.370012666210176,13.85210405329969,10.211705346114723,10.760002316105933,13.703852325967679,6.903493509283013,5.890480414309852]],[[37,52,59,68,59,41,47,58,65,67,68,50],[6.060090722054286,7.827265422543805,8.724399612316233,9.986843938173207,8.812823824273181,5.820304753343554,6.895246205610134,9.416370269341007,10.532892536293057,9.11040956060576,9.430449591496089,7.382903563949833]],[[62,69,91,67,64,53,45,55,65,68,62,72],[9.038871118558923,9.194008234127981,11.511767961116718,8.593560790994333,8.018772914823304,6.23345407444192,5.673509931453262,6.931580470041763,8.831059399973261,9.648649044618798,7.184188905428734,9.14057715442098]],[[47,35,52,69,53,50,29,26,46,52,34,49],[10.21172985686988,6.569856979189579,10.399853415868588,12.346133426170185,9.23772546345943,8.671724856665078,6.262643171452968,4.487683489440473,7.388608973148486,9.584008352746405,6.8912147631519804,7.948817251836895]],[[51,36,42,45,53,37,58,47,54,62,51,53],[8.352448502551836,5.581177558578186,7.9179749496624074,8.27882077932064,8.067899671556214,5.37145054084539,10.664670093112656,8.738336623804404,9.802338744012154,10.160699751628751,8.101857368554818,8.962325416372598]],[[39,46,33,52,55,30,27,25,32,37,48,34],[9.256732789154896,8.968806517940685,6.9932869660836054,11.41126730606287,11.774746902488662,6.043008663576163,6.707223867697491,5.496152897753637,7.867400851586071,7.85000496711762,10.375026144235926,7.256342126302372]],[[41,42,60,68,54,42,36,40,48,60,69,59],[6.336412096311559,6.654063017178488,9.29079567141979,11.543032514818014,8.505645994839806,6.945446600619056,6.656191421507144,6.55583580609831,8.062306499284773,9.030204585047604,11.028155682857802,9.391910110017678]],[[35,40,40,55,47,36,28,33,37,57,66,84],[6.417374674759307,7.537292023492045,7.093045500199807,10.738613735327382,7.874579568214201,6.656630880529833,5.0838216299895524,5.52501326343459,7.367190829190062,9.214689304023718,12.030574647336934,14.46117394350266]],[[45,41,37,51,55,48,18,30,29,44,49,67],[8.195729708760625,8.418905102342988,7.393413231288489,9.43714239469133,10.343487815172205,8.724205133808104,3.9748780932307293,6.269828466207759,6.045701786175081,10.102113912415271,9.14191360609868,11.952680749808787]],[[49,64,59,80,81,72,50,57,60,64,71,76],[7.019488819843553,8.295803421351422,7.565050955687148,10.61800769722028,10.196616365269316,8.724422034976271,6.722445601921746,7.364317849634854,6.990678048757184,7.611829055317744,9.357060093681842,9.534280056338424]],[[442,467,519,596,557,430,411,431,496,589,563,583],[7.717591593616037,7.724651078866303,8.593510663521222,9.907100670123741,8.881158956693474,6.700427371063839,7.177503926561926,7.162739839492105,8.36365873562361,9.532458590570192,9.011172390128513,9.228026183740003]]],ageLabel=['18~29세','30대','40대','50대','60대','70세 이상'];
@@ -1006,8 +1009,112 @@ function drawComparison(){
 }
 new ResizeObserver(drawComparison).observe($('comparePlot'));
 
-setSegment(0);
 const segmentObserver=new ResizeObserver(drawSegment);
 segmentObserver.observe($('segmentChart').querySelector('svg'));
-mountMatrix();mobile.addEventListener('change',layout);layout();if(location.hash==='#C43')browse(ALL,5,0)
+mountMatrix();mobile.addEventListener('change',layout);layout();
+
+// Use one-based positions in the published order. Question codes are survey IDs.
+const rowButtons=[...itemPanel.querySelectorAll('.axisToggle')];
+let restoring=false;
+function writeSelection(view){
+ if(restoring)return;
+ const params=new URLSearchParams();
+ if(selected!==ALL)params.set('type',selected+1);
+ const open=!$('answerBody').hidden;
+ if(open){
+  if(questionKey)params.set('q',questionKey);
+  else params.set('axis',which.selectedIndex+1);
+  const ref=Number(against.value);
+  if(ref>=0&&ref<ALL)params.set('compare',ref+1);
+  if(answers.classList.contains('counts'))params.set('counts',1);
+ }
+ const rows=rowButtons.flatMap((b,j)=>b.getAttribute('aria-expanded')==='true'?[j+1]:[]);
+ if(rows.length)params.set('rows',rows.join('-'));
+ if($('contrasts').querySelector('details[open]'))params.set('gaps',1);
+ if(selected!==ALL&&$('joint').open)params.set('joint',1);
+ if(currentSegment)params.set('segment',currentSegment);
+ if(compareToggle.checked){
+  params.set('by',compareField.selectedIndex+1);
+  if(lockedCurve!==null)params.set('line',lockedCurve+1);
+ }else{
+  menus.forEach((menu,i)=>{if(menu.value!=='')params.set(i?'b':'a',Number(menu.value)+1)});
+ }
+ const hasGroup=currentSegment||compareToggle.checked||chosenFilters().length;
+ const natural=open?'answers':rows.length?'matrix':hasGroup?'groups':'top';
+ if(view!==natural&&params.size)params.set('view',view);
+ const url=new URL(location.href);
+ url.hash=params.toString();
+ if(url.href!==location.href)history.replaceState(history.state,'',url);
+}
+function restoreSelection(){
+ restoring=true;
+ try{
+  const hash=location.hash.slice(1);
+  const params=new URLSearchParams(hash.includes('=')?hash:'q='+hash);
+  function index(key,size,fallback=-1){
+   const n=Number(params.get(key));
+   return Number.isInteger(n)&&n>0&&n<=size?n-1:fallback;
+  }
+  const type=index('type',ALL,ALL);
+  expandAnswers(false);
+  pick(type);
+  const gaps=$('contrasts').querySelector('details');
+  if(gaps)gaps.open=params.get('gaps')==='1';
+  $('joint').open=type===ALL||params.get('joint')==='1';
+  const rows=(params.get('rows')||'').split('-');
+  rowButtons.forEach((btn,j)=>{
+   if((btn.getAttribute('aria-expanded')==='true')!==rows.includes(String(j+1)))btn.click();
+  });
+  const key=params.get('q');
+  const j=Q.findIndex(items=>items.some(q=>q.key===key));
+  const axisId=j>=0?j:index('axis',Q.length);
+  questionKey=j>=0?key:'';
+  who.selectedIndex=type;
+  which.selectedIndex=Math.max(0,axisId);
+  referenceOptions(type,index('compare',ALL,type===ALL?-1:ALL));
+  const counts=params.get('counts')==='1';
+  answers.classList.toggle('counts',counts);
+  $('extraVals').setAttribute('aria-pressed',counts);
+  if(axisId>=0)expandAnswers(true);
+
+  // Rebuild both menus before applying a pair, including after a hash change.
+  menus.forEach(m=>m.value='');
+  fillMenus();
+  const a=index('a',filters.choices.length),b=index('b',filters.choices.length);
+  if(a>=0)menus[0].value=String(a);
+  if(b>=0&&filters.choices[a]?.[0]!==filters.choices[b][0])menus[1].value=String(b);
+  const by=index('by',categoryList.length);
+  compareToggle.checked=by>=0;
+  compareField.selectedIndex=Math.max(0,by);
+  setSegment(index('segment',segmentList.length-1)+1);
+  const line=index('line',compared.length);
+  if(by>=0&&line>=0)lockCurve(line);
+
+  const view=params.get('view');
+  if(view==='top'||!hash)window.scrollTo(0,0);
+  else if(view==='groups')$('segments').scrollIntoView();
+  else if(view==='matrix')itemPanel.closest('section').scrollIntoView();
+  else if(view==='proof')$('proof').scrollIntoView();
+  else if(axisId>=0)jump(j>=0?Q[j].findIndex(q=>q.key===key):0);
+  else if(view==='answers')answers.scrollIntoView();
+  else if(rowButtons.some(b=>b.getAttribute('aria-expanded')==='true'))itemPanel.closest('section').scrollIntoView();
+  else if(currentSegment||by>=0||chosenFilters().length)$('segments').scrollIntoView();
+  else window.scrollTo(0,0);
+ }finally{restoring=false}
+}
+restoreSelection();
+window.addEventListener('hashchange',restoreSelection);
+document.addEventListener('change',e=>{
+ if(answers.contains(e.target))writeSelection('answers');
+ else if($('segments').contains(e.target))writeSelection('groups');
+});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button,[data-curve],summary');
+ if(!el||restoring)return;
+ if(el.matches('.tile,.groupHead'))writeSelection('top');
+ else if(el.matches('.axisToggle,#foldAxis'))writeSelection('matrix');
+ else if(el.matches('#answerTitle,#extraVals,#returnTop,.axis,.fact.link,[data-key],[data-response]'))writeSelection('answers');
+ else if(el.matches('#proof summary'))setTimeout(()=>writeSelection('proof'),0);
+ else if($('segments').contains(el))writeSelection('groups');
+});
 </script></html>
