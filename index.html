@@ -453,6 +453,10 @@ footer a.source:focus:not(:focus-visible){outline:0}
 }
 #historyPlot.rateY{margin-left:46px}
 @container(max-width:560px){#historyPlot.rateY{margin-left:36px}}
+@media(prefers-reduced-motion:no-preference){
+ #historyPlot .leader{transition:opacity .12s ease-out}
+ #historyPlot.shifting .leader{opacity:0;transition:none}
+}
 </style>
 <main><header><span>2026년 입법·정책 현안조사</span><span>전국 6,084명</span></header>
 <h1>한국인의 10가지 정치성향</h1>
@@ -759,7 +763,7 @@ for(const menu of [hChoice,vChoice]){
    if(menu===hChoice)vChoice.value=plotX.j;
    else hChoice.value=plotY.j;
   }
-  showMode(hChoice.value+vChoice.value);
+  showMode(hChoice.value+vChoice.value,true);
  };
 }
 const positionOn=(a,v)=>{
@@ -767,7 +771,45 @@ const positionOn=(a,v)=>{
  return a.rate?7+86*ratio:100*ratio;
 };
 const tickText=(a,x)=>a.rate?pct(x):fmt(x);
-function showMode(mode) {
+// Measure the current on-screen positions, including an interrupted transition.
+function plotFrames(){
+ const frames=new Map();
+ const add=(key,el)=>frames.set(key,{el,rect:el.getBoundingClientRect()});
+ for(const dot of grid.querySelectorAll('.positionDot')){
+  add('dot'+dot.dataset.id,dot);
+  add('label'+dot.dataset.id,dot.querySelector('.plotLabel'));
+ }
+ for(const el of grid.querySelectorAll('.pole'))add(el.id,el);
+ for(const dir of ['vertical','horizontal'])add(dir,grid.querySelector('.avgLine.'+dir));
+ return frames;
+}
+function movePlot(previous){
+ const current=plotFrames(),offsets=new Map();
+ const timing={duration:560,easing:'cubic-bezier(.32,0,.16,1)'};
+ for(const [key,{rect}] of current){
+  const before=previous.get(key).rect;
+  offsets.set(key,[before.x-rect.x,before.y-rect.y]);
+ }
+ for(const [key,{el}] of current){
+  let [dx,dy]=offsets.get(key);
+  // The label inherits its button's movement. Only animate the local offset.
+  if(key.startsWith('label')){
+   const [x,y]=offsets.get('dot'+key.slice(5));
+   dx-=x;dy-=y;
+  }
+  if(Math.abs(dx)+Math.abs(dy)>.1)
+   el.animate([{translate:dx+'px '+dy+'px'},{translate:'0px 0px'}],timing);
+ }
+ const dots=current.get('dot0').el;
+ grid.classList.add('shifting');
+ Promise.allSettled(grid.getAnimations({subtree:true}).map(a=>a.finished)).then(()=>{
+  if(dots.isConnected)grid.classList.remove('shifting');
+ });
+}
+function showMode(mode,animate=false) {
+ const previous=animate && !plane.hidden && mode!==chartMode && grid.animate &&
+  !matchMedia('(prefers-reduced-motion: reduce)').matches ? plotFrames() : null;
+ grid.classList.remove('shifting');
  const tree=!mode||mode==='tree';
  const pair=/^\d{2}$/.test(mode)&&plotDimensions[mode[0]]&&plotDimensions[mode[1]]&&mode[0]!==mode[1]?mode:'10';
  $('map').hidden=!tree;
@@ -791,6 +833,7 @@ function showMode(mode) {
  $('rightsNote').hidden=plotX.j!==2&&plotY.j!==2;
  positionPlot();
  pointDetails(selected);
+ if(previous)movePlot(previous);
 }
 $('toPositions').onclick=()=>showMode(String(plotX.j)+plotY.j);
 $('toShares').onclick=()=>showMode('tree');
