@@ -1,9 +1,14 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
 <title>한국인의 10가지 정치성향 · 4축 비교</title>
 <meta name="description" content="2026년 입법·정책 현안조사 6,084명의 응답을 네 축으로 분석한 열 가지 정치성향. 유형별 응답률과 집단별 분포를 비교합니다.">
 <script>
+let redirecting=false;
+function goToVersion(url){redirecting=true;location.replace(url)}
 const initialState=new URLSearchParams(location.hash.slice(1));
-if(['1','2','3'].includes(initialState.get('v')))location.replace('../'+location.hash);
+if(['1','2','3'].includes(initialState.get('v')))goToVersion('../'+location.hash);
 </script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#fff9f2;color:#242523;font:16px/1.48 Pretendard,'Apple SD Gothic Neo',sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}main{max-width:1510px;padding:24px 3vw 36px;margin:auto}header,footer,.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}header,footer,.sub,small{color:#686058;font-size:14px}header{padding-bottom:8px;border-bottom:1px solid #c4b8aa;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.2vw,44px);letter-spacing:-.05em;line-height:1.2;margin-top:16px}h2{font-size:23px;letter-spacing:-.045em}h3{font-size:17px;letter-spacing:-.025em}.intro{font-size:17px;margin:6px 0 18px;color:#564f49}
@@ -1732,4 +1737,15 @@ document.addEventListener('click',e=>{
  else if(el.matches('#proof summary'))setTimeout(()=>writeSelection('proof'),0);
  else if($('segments').contains(el))writeSelection('groups');
 });
-</script></html>
+</script>
+<script>
+if (location.origin === 'https://taekie.github.io' && !document.body.classList.contains('print') && (typeof redirecting === 'undefined' || !redirecting)) {
+  const statsFrame = document.createElement('iframe');
+  statsFrame.hidden = true;
+  statsFrame.title = 'GA4 방문 통계';
+  statsFrame.referrerPolicy = 'no-referrer';
+  statsFrame.src = '../analytics.html';
+  document.body.append(statsFrame);
+}
+</script>
+</html>
