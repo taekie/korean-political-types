@@ -404,8 +404,6 @@ footer a.source:focus:not(:focus-visible){outline:0}
 .positionDot .plotLabel,.positionDot .disc{pointer-events:auto}
 .positionDot:hover,.positionDot:focus-visible{z-index:4}
 .positionDot[aria-pressed=true]{z-index:3}
-.plotLabel:before{content:'';height:6px;width:6px;background:var(--dot);border-radius:50%;display:none;vertical-align:middle;margin-right:4px}
-.positionDot.near .plotLabel:before{display:inline-block}
 #historyPlot .leader{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;overflow:visible}
 #historyPlot .leader line{stroke-width:1;opacity:.65}
 #scales button.axis{
@@ -459,17 +457,17 @@ footer a.source:focus:not(:focus-visible){outline:0}
 <p class="intro">46개 문항을 여섯 축으로 묶어 나눈 열 가지 유형　<a id="modelLink" href="four/">4축 재분류와 비교 ↗</a></p>
 <div id="wrap"><div id="stage">
 <div id="chartModes" role="group" aria-label="유형 차트 전환">
-<button id="toPositions" aria-controls="plane">두 축 비교</button>
 <button id="toShares" aria-controls="map">유형별 비율</button>
-<div id="pairChoices"><label>가로 <select id="horizontalChoice"></select></label><label>세로 <select id="verticalChoice"></select></label></div>
+<button id="toPositions" aria-controls="plane">두 축 비교</button>
+<div id="pairChoices" hidden><label>가로 <select id="horizontalChoice"></select></label><label>세로 <select id="verticalChoice"></select></label></div>
 </div>
-<div id="plane">
+<div id="plane" hidden>
 <div id="historyPlot" role="group" aria-describedby="planeNote rightsNote"></div>
 <div class="plotInfo"><p id="pointRead"></p><span class="meanKey">전국 평균</span></div>
 <p class="sub" id="rightsNote">사회·문화는 성평등, 소수자 권리, 외국인 대우에 관한 14개 문항의 평등권 점수입니다.</p>
 <p class="sub" id="planeNote"></p>
 </div>
-<div id="map" aria-label="열 가지 정치 유형" hidden></div>
+<div id="map" aria-label="열 가지 정치 유형"></div>
 </div>
 
 <aside id="detail" aria-live="polite"><div class="flex profileTop"><h2 id="name"></h2></div>
@@ -748,7 +746,7 @@ const plotDimensions=[
  {j:2,title:'평등권 확대',ends:['평등권 확대','평등권 확대에 신중'],ticks:[65,60,55,50,45,40,35,30]},
  {j:3,title:'강경·동맹',ends:['교류·협력','강경·동맹'],ticks:[30,40,50,60,70,80]}
 ];
-let chartMode='history',plotX=plotDimensions[1],plotY=plotDimensions[0];
+let chartMode='tree',plotX=plotDimensions[1],plotY=plotDimensions[0];
 const hChoice=$('horizontalChoice'),vChoice=$('verticalChoice');
 for(const menu of [hChoice,vChoice]){
  menu.innerHTML=short.slice(0,4).map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
@@ -762,7 +760,8 @@ for(const menu of [hChoice,vChoice]){
 }
 const positionOn=(a,v)=>(v-a.ticks[0])*100/(a.ticks.at(-1)-a.ticks[0]);
 function showMode(mode) {
- const tree=mode==='tree';
+ const tree=!mode||mode==='tree';
+ const pair=/^[0-3]{2}$/.test(mode)&&mode[0]!==mode[1]?mode:'10';
  $('map').hidden=!tree;
  plane.hidden=tree;
  $('pairChoices').hidden=tree;
@@ -770,11 +769,10 @@ function showMode(mode) {
  $('toShares').setAttribute('aria-pressed',tree);
  const other=$('modelLink');
  const alternate=new URL(short.length===4?'../':'four/',location.href);
- alternate.hash='v='+(short.length===4?'3':'4')+(mode&&mode!=='history'?'&chart='+encodeURIComponent(mode):'');
+ alternate.hash='v='+(short.length===4?'3':'4')+(tree?'':'&chart='+pair);
  other.href=alternate.href;
- if(tree){chartMode='tree';return}
- const pair=/^[0-3]{2}$/.test(mode)&&mode[0]!==mode[1]?mode:'10';
- chartMode=pair==='10'?'history':pair;
+ chartMode=tree?'tree':pair;
+ if(tree)return;
  plotX=plotDimensions[pair[0]];plotY=plotDimensions[pair[1]];
  hChoice.value=plotX.j;vChoice.value=plotY.j;
  grid.setAttribute('aria-label','가로 '+plotX.title+' 점수, 세로 '+plotY.title+' 점수');
@@ -783,7 +781,7 @@ function showMode(mode) {
  positionPlot();
  pointDetails(selected);
 }
-$('toPositions').onclick=()=>showMode(hChoice.value+vChoice.value);
+$('toPositions').onclick=()=>showMode(String(plotX.j)+plotY.j);
 $('toShares').onclick=()=>showMode('tree');
 function pointText(g) {
  return [plotX,plotY].map(a=>a.title+' '+fmt(g.axes[a.j])+'점').join(' · ');
@@ -824,7 +822,6 @@ function arrangeLabels(){
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  for(const p of points){
   p.space=Math.min(...points.filter(q=>p!==q).map(q=>distance(p,q)-q.r-p.r));
-  p.b.classList.toggle('near',p.space<3);
  }
  const rects=[],lines=[];
  const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
@@ -1275,7 +1272,7 @@ function writeSelection(view){
  if(restoring)return;
  const params=new URLSearchParams();
  if(selected!==ALL)params.set('type',G[selected].id);
- if(chartMode!=='history')params.set('chart',chartMode);
+ if(chartMode!=='tree')params.set('chart',chartMode);
  const open=!$('answerBody').hidden;
  if(open){
   if(questionKey)params.set('q',questionKey);
