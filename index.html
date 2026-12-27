@@ -379,8 +379,8 @@ footer a.source:focus:not(:focus-visible){outline:0}
 .meanKey:before{content:"";width:24px;border-top:1.5px dashed #887966}
 #historyPlot{position:relative;margin:14px 14px 0 28px;height:clamp(420px,56cqw,535px);isolation:isolate}
 #historyPlot .plotLine{position:absolute;pointer-events:none;color:#786e63;font-size:12px}
-#historyPlot .vertical{top:0;bottom:0;border-left:1px solid #e7dfd5}
-#historyPlot .horizontal{left:0;right:0;border-top:1px solid #e7dfd5}
+#historyPlot .vertical{top:0;bottom:0;border:0}
+#historyPlot .horizontal{left:0;right:0;border:0}
 #historyPlot .avgLine{border-color:#897a69;border-style:dashed;border-width:0}
 #historyPlot .vertical.avgLine{border-left-width:1.5px}
 #historyPlot .horizontal.avgLine{border-top-width:1.5px}
@@ -391,13 +391,13 @@ footer a.source:focus:not(:focus-visible){outline:0}
 #plane .historyEnd{margin-top:44px;padding:0 2px 0 26px}
 #pointRead{font-weight:600;margin:14px 0 3px;font-size:14px}
 #plane .sub{font-size:13px}
-.positionDot{--diam:calc(clamp(15.5px,2.12cqw,20px) * var(--size));position:absolute;display:grid;place-items:center;width:var(--diam);height:var(--diam);transform:translate(-50%,-50%);border-radius:50%;z-index:1}
-.positionDot .disc{width:100%;height:100%;background:var(--dot);border:1px solid color-mix(in srgb,var(--edge) 65%,var(--dot));border-radius:50%}
+.positionDot{--diam:calc(clamp(24px,4.05cqw,34px) * var(--size));position:absolute;display:grid;place-items:center;width:var(--diam);height:var(--diam);transform:translate(-50%,-50%);border-radius:50%;z-index:1}
+.positionDot .disc{width:100%;height:100%;background:color-mix(in srgb,var(--dot) 82%,transparent);border:1.5px solid color-mix(in srgb,var(--edge) 60%,var(--dot));border-radius:50%}
 .positionDot .plotLabel{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:4px 2px;font-size:clamp(13px,1.96cqw,17px);font-weight:680;line-height:1.3;letter-spacing:-.02em;background:#fff9f2de;border-radius:3px}
 .positionDot small{font-size:.88em;font-weight:500;color:#655b50;margin-left:1px}
-.positionDot[data-id="1"] .plotLabel,.positionDot[data-id="6"] .plotLabel{top:-6px;left:50%;transform:translate(-50%,-100%)}
-.positionDot[data-id="2"] .plotLabel{top:80%;transform:translateY(-100%)}
-.positionDot[data-id="7"] .plotLabel{top:22%;transform:none}
+.positionDot[data-id="1"] .plotLabel,.positionDot[data-id="6"] .plotLabel{top:-2px;left:50%;transform:translate(-50%,-100%)}
+.positionDot[data-id="2"] .plotLabel{top:70%;margin-top:-4px;transform:translateY(-100%)}
+.positionDot[data-id="7"] .plotLabel{top:30%;margin-top:4px;margin-left:6px;transform:none}
 .positionDot:is([data-id="8"],[data-id="9"]) .plotLabel{left:auto;right:calc(100% + 5px)}
 .positionDot:is(:hover,[aria-pressed=true],:focus-visible) .disc{border:3px solid #453b31}
 .positionDot[aria-pressed=true] .plotLabel{font-weight:850;color:#251e18;background:color-mix(in srgb,var(--dot) 19%,#fff9f2);border-radius:3px;text-shadow:none}
@@ -409,7 +409,7 @@ footer a.source:focus:not(:focus-visible){outline:0}
  #historyPlot .plotLine{font-size:11px}
  #historyPlot .horizontal i{right:calc(100% + 4px)}
  .positionDot .plotLabel{font-size:12px;left:calc(100% + 3px)}
- .positionDot[data-id="1"] .plotLabel{left:0;transform:translate(-39%,-100%)}
+ .positionDot[data-id="1"] .plotLabel{left:50%;transform:translate(-47%,-100%)}
  .positionDot[data-id="6"] .plotLabel{left:100%;transform:translate(-87%,-100%)}
  #plane .historyEnd{padding-left:0}
  #plane .marketEnd{margin-left:26px}
@@ -422,10 +422,16 @@ footer a.source:focus:not(:focus-visible){outline:0}
 .print #chartModes{display:none}
 
 .positionDot::before{content:'';position:absolute;inset:-5px}
-.positionDot[data-id="2"]::before{bottom:-1px}
-.positionDot[data-id="7"]::before{top:-1px}
+.positionDot[data-id="2"]::before{bottom:6px}
+.positionDot[data-id="7"]::before{top:5px}
 .positionDot[data-id="5"] .plotLabel{transform:translateY(-70%)}
 #historyPlot .positionDot:focus-visible{outline-offset:1px}
+
+#historyPlot .positionDot:is(:hover,:focus-visible,[aria-pressed=true]){z-index:2}
+@container(max-width:560px){
+ #historyPlot .positionDot{--diam:calc(23px * var(--size))}
+ #historyPlot .positionDot[data-id="1"] .plotLabel{top:-4px}
+}
 </style>
 <main><header><span>2026년 입법·정책 현안조사</span><span>전국 6,084명</span></header>
 <h1>한국인의 10가지 정치성향</h1>
