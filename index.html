@@ -44,9 +44,16 @@ aside{border-top:4px solid #7c3235;padding-top:11px}#slogan{font-size:18px;line-
 .curve{width:100%;height:130px;display:block;overflow:visible}.plotarea{padding:1px 0 0}
 .choicegrid{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));text-align:center;gap:0;align-items:start}
 .answercol{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-items:start;padding:0 5px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
-.answercol .choice{padding:4px 0 5px;font-weight:550;letter-spacing:-.02em}.ours{color:var(--ink);font-weight:730;font-size:19px;letter-spacing:-.02em}.national{color:#514d47;font-size:14px}.national:before{content:'';display:inline-block;vertical-align:middle;width:15px;border-top:1.8px dashed #48443e;margin-right:5px}
+.answercol .choice{display:grid;align-items:center;box-sizing:content-box;min-height:var(--label-height,0px);padding:4px 0 5px;font-weight:550;letter-spacing:-.02em}.ours{color:var(--ink);font-weight:730;font-size:19px;letter-spacing:-.02em}.national{color:#514d47;font-size:14px}.national:before{content:'';display:inline-block;vertical-align:middle;width:15px;border-top:1.8px dashed #48443e;margin-right:5px}
 .moreinfo,.counts .extra{display:none}.counts .moreinfo{display:block;font-size:12px;color:#635b51;line-height:1.5}.counts .ours .moreinfo,.counts .national .moreinfo{font-weight:400}.ratesides{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:7px 0 0;color:#50453c}.ratesides span:last-child{text-align:right}
 #explain{margin-top:15px}.end{margin-top:10px}
+@media(min-width:1200px){
+ #charts{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,2.3vw,35px)}
+ .qplot:not(.wide)+.qplot.wide:not(:has(+.wide)){grid-column:span 2}
+ .qplot .qhead{flex-direction:column;align-items:flex-start;gap:2px}
+ .qplot .answercol{padding-inline:3px}
+ .qplot .choice{text-wrap:balance}
+}
 @media(max-width:900px){#charts{grid-template-columns:minmax(0,1fr)}.qplot{display:block}.wording{margin:6px 0}.selectors{gap:6px}.chartkey{gap:10px}.qplot .qhead h3{font-size:16px}}
 @media(max-width:650px){.selectors{grid-template-columns:1fr 1.15fr;gap:5px;margin:5px 0}#answers select{font-size:13px;padding:6px 3px}.keys,.keys small,#summary strong{font-size:12px}.chartkey{width:100%;justify-content:space-between;gap:5px}.chartkey span{gap:4px}#extraVals{font-size:12px;padding:4px}.chartkey i{width:17px}.qplot{padding:13px 0 16px}.wording{font-size:14px}.curve{height:114px}.answercol{font-size:13px;padding:0 3px}.ours{font-size:17px}.national{font-size:13px}.national:before{width:10px;margin-right:3px}.qhead small{font-size:12px}#answerTitle{font-size:18px}.end{gap:12px}#dismiss{font-size:14px}.qhead em{font-size:12px;margin-right:5px}}
 @media(max-height:550px){#answers .heading{position:static}}
@@ -492,6 +499,20 @@ function curve(svg,q,i,r){
 function paintAll(){
  if($('answerBody').hidden)return;
  const arr=Q[which.selectedIndex];
+ // Match the response rows to the tallest choice label in each grid row.
+ const rows=new Map();
+ for(const plot of $('charts').children){
+  const top=plot.offsetTop;
+  if(!rows.has(top))rows.set(top,{plots:[],height:0});
+  const row=rows.get(top);
+  row.plots.push(plot);
+  for(const label of plot.querySelectorAll('.choice span')){
+   row.height=Math.max(row.height,label.getBoundingClientRect().height);
+  }
+ }
+ for(const {plots,height} of rows.values()){
+  for(const plot of plots)plot.style.setProperty('--label-height',height+'px');
+ }
  answers.querySelectorAll('svg.curve').forEach((svg,k)=>curve(svg,arr[k],who.selectedIndex,+against.value))
 }
 function block(q,i,r){
@@ -500,15 +521,15 @@ function block(q,i,r){
  if(qtext.includes('?-'))qtext=qtext.replace(/\?-\d+\. /,'?　');
  if(n===2&&qtext.includes(' / '))qtext=qtext.split(q.choices[0].slice(0,11))[0].trim().replace(/니까\.$/,'니까?');
  if(!qtext||qtext.includes(' / ')&&n===2)qtext='두 의견 중 어느 쪽에 더 가까우십니까?';
- const wide=n>=5||['E2','C41','C26'].includes(q.key),scored=q.score!==null;
- const min=n===11?565:n===8?745:n===5?408:n===4&&q.key==='C26'?480:n===3?335:0;
+ const wide=n>5,scored=q.score!==null;
+ const min=n===11?565:n===8?745:n===5?350:n===3?335:0;
  function rateRow(g,a,cls){
   if(g<0)return '';
   const rate=pct(q.p[g][a]),amount=fmt(q.n[g][a])+'명';
   return '<div class="'+cls+'" aria-label="'+groups[g].tag[0]+' '+rate+' '+amount+'">'+rate+'<span class="moreinfo">'+amount+'</span></div>';
  }
  const series=answerSeries(i,r);
- const labels=q.choices.map((s,a)=>'<div class="answercol" style="grid-row:span '+(series.length+2)+'"><div class="choice">'+(n===11?a:s)+'</div>'+series.map(t=>rateRow(t.id,a,t.cls)).join('')+'<div class="moreinfo">'+(scored?'배점 '+fmt(q.score[a])+'점':'')+'</div></div>').join('');
+ const labels=q.choices.map((s,a)=>'<div class="answercol" style="grid-row:span '+(series.length+2)+'"><div class="choice"><span>'+(n===11?a:s)+'</span></div>'+series.map(t=>rateRow(t.id,a,t.cls)).join('')+'<div class="moreinfo">'+(scored?'배점 '+fmt(q.score[a])+'점':'')+'</div></div>').join('');
  const caption=scored?'<small>문항 평균　'+scoreText(q.avg,series)+'</small>':'';
  return '<article class="qplot'+(wide?' wide':'')+'" id="plot-'+q.key+'"><div class="qhead"><h3><em>'+q.key+'</em>'+topics[q.key]+'</h3>'+caption+'</div><p class="wording">'+qtext+'</p><div class="hscroll"><div class="plotarea" style="min-width:'+min+'px;--count:'+n+'"><svg class="curve" aria-hidden="true"></svg><div class="choicegrid">'+labels+'</div>'+(n===11?'<div class="ratesides"><span>'+q.choices[0]+'</span><span>'+q.choices[10]+'</span></div>':'')+'</div></div></article>'
 }
