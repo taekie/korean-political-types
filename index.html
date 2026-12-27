@@ -451,6 +451,8 @@ footer a.source:focus:not(:focus-visible){outline:0}
  #plane .meanKey{font-size:11px;gap:4px}
  .meanKey:before{width:16px}
 }
+#historyPlot.rateY{margin-left:46px}
+@container(max-width:560px){#historyPlot.rateY{margin-left:36px}}
 </style>
 <main><header><span>2026년 입법·정책 현안조사</span><span>전국 6,084명</span></header>
 <h1>한국인의 10가지 정치성향</h1>
@@ -744,12 +746,14 @@ const plotDimensions=[
  {j:0,title:'옛 정권 긍정',ends:['민주화 이전 권위주의 정권 비판','민주화 이전 권위주의 정권 긍정'],ticks:[0,20,40,60,80,100]},
  {j:1,title:'복지·노동 보호',ends:['복지·노동 보호','시장 자율'],ticks:[75,65,55,45,35,25]},
  {j:2,title:'평등권 확대',ends:['평등권 확대','평등권 확대에 신중'],ticks:[65,60,55,50,45,40,35,30]},
- {j:3,title:'강경·동맹',ends:['교류·협력','강경·동맹'],ticks:[30,40,50,60,70,80]}
-];
+ {j:3,title:'강경·동맹',ends:['교류·협력','강경·동맹'],ticks:[30,40,50,60,70,80]},
+ {j:4,title:'합의·견제',ends:['다수당 주도','합의·견제'],ticks:[20,30,40,50,60,70,80,90]},
+ {j:5,title:'계엄 긍정률',ends:['계엄 비판','계엄 긍정'],ticks:[0,20,40,60,80,100],rate:true}
+].slice(0,short.length);
 let chartMode='tree',plotX=plotDimensions[1],plotY=plotDimensions[0];
 const hChoice=$('horizontalChoice'),vChoice=$('verticalChoice');
 for(const menu of [hChoice,vChoice]){
- menu.innerHTML=short.slice(0,4).map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
+ menu.innerHTML=short.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
  menu.onchange=()=>{
   if(hChoice.value===vChoice.value){
    if(menu===hChoice)vChoice.value=plotX.j;
@@ -758,10 +762,14 @@ for(const menu of [hChoice,vChoice]){
   showMode(hChoice.value+vChoice.value);
  };
 }
-const positionOn=(a,v)=>(v-a.ticks[0])*100/(a.ticks.at(-1)-a.ticks[0]);
+const positionOn=(a,v)=>{
+ const ratio=(v-a.ticks[0])/(a.ticks.at(-1)-a.ticks[0]);
+ return a.rate?7+86*ratio:100*ratio;
+};
+const tickText=(a,x)=>a.rate?pct(x):fmt(x);
 function showMode(mode) {
  const tree=!mode||mode==='tree';
- const pair=/^[0-3]{2}$/.test(mode)&&mode[0]!==mode[1]?mode:'10';
+ const pair=/^\d{2}$/.test(mode)&&plotDimensions[mode[0]]&&plotDimensions[mode[1]]&&mode[0]!==mode[1]?mode:'10';
  $('map').hidden=!tree;
  plane.hidden=tree;
  $('pairChoices').hidden=tree;
@@ -769,14 +777,17 @@ function showMode(mode) {
  $('toShares').setAttribute('aria-pressed',tree);
  const other=$('modelLink');
  const alternate=new URL(short.length===4?'../':'four/',location.href);
- alternate.hash='v='+(short.length===4?'3':'4')+(tree?'':'&chart='+pair);
+ const sharedX=+pair[0]<4?pair[0]:(pair[1]==='1'?'0':'1');
+ const sharedY=+pair[1]<4?pair[1]:(sharedX==='0'?'1':'0');
+ alternate.hash='v='+(short.length===4?'3':'4')+(tree?'':'&chart='+sharedX+sharedY);
  other.href=alternate.href;
  chartMode=tree?'tree':pair;
  if(tree)return;
  plotX=plotDimensions[pair[0]];plotY=plotDimensions[pair[1]];
  hChoice.value=plotX.j;vChoice.value=plotY.j;
- grid.setAttribute('aria-label','가로 '+plotX.title+' 점수, 세로 '+plotY.title+' 점수');
- $('planeNote').textContent='원의 면적은 유형별 비율에 비례합니다. 두 축은 각각 100점 만점이며 유형이 분포한 구간을 확대했습니다.';
+ grid.setAttribute('aria-label','가로 '+plotX.title+(plotX.rate?'(%)':' 점수')+', 세로 '+plotY.title+(plotY.rate?'(%)':' 점수'));
+ grid.classList.toggle('rateY',!!plotY.rate);
+ $('planeNote').textContent='원의 면적은 유형별 비율에 비례합니다. '+(plotX.rate||plotY.rate?'계엄 긍정률은 각 유형에서 비상계엄 선포를 잘한 일로 평가한 비율입니다. 다른 축은 100점 만점입니다.':'두 축은 각각 100점 만점이며 유형이 분포한 구간을 확대했습니다.');
  $('rightsNote').hidden=plotX.j!==2&&plotY.j!==2;
  positionPlot();
  pointDetails(selected);
@@ -784,14 +795,14 @@ function showMode(mode) {
 $('toPositions').onclick=()=>showMode(String(plotX.j)+plotY.j);
 $('toShares').onclick=()=>showMode('tree');
 function pointText(g) {
- return [plotX,plotY].map(a=>a.title+' '+fmt(g.axes[a.j])+'점').join(' · ');
+ return [plotX,plotY].map(a=>a.title+' '+(a.rate?pct(g.axes[a.j]):fmt(g.axes[a.j])+'점')).join(' · ');
 }
 function pointDetails(i) {
  $('pointRead').textContent=groups[i].tag[0]+'　'+pointText(groups[i]);
 }
 function positionPlot(){
- const vertical=plotX.ticks.map(x=>'<span class="plotLine vertical" style="left:'+positionOn(plotX,x)+'%"><i>'+x+'</i></span>').join('');
- const horizontal=plotY.ticks.map(y=>'<span class="plotLine horizontal" style="top:'+positionOn(plotY,y)+'%"><i>'+y+'</i></span>').join('');
+ const vertical=plotX.ticks.map(x=>'<span class="plotLine vertical" style="left:'+positionOn(plotX,x)+'%"><i>'+tickText(plotX,x)+'</i></span>').join('');
+ const horizontal=plotY.ticks.map(y=>'<span class="plotLine horizontal" style="top:'+positionOn(plotY,y)+'%"><i>'+tickText(plotY,y)+'</i></span>').join('');
  const coord=(a,vals)=>positionOn(a,vals[a.j]);
  const averages='<span class="plotLine vertical avgLine" style="left:'+coord(plotX,D.avg)+'%"></span><span class="plotLine horizontal avgLine" style="top:'+coord(plotY,D.avg)+'%"></span>';
  grid.style.setProperty('--meanX',coord(plotX,D.avg)+'%');
@@ -825,6 +836,12 @@ function arrangeLabels(){
  }
  const rects=[],lines=[];
  const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
+ if(plotX.rate){
+  for(const el of [$('verticalTop'),$('verticalBottom')]){
+   const half=el.offsetWidth/2;
+   el.style.left=clamp(positionOn(plotX,D.avg[plotX.j])*W/100,half-12,W-half+10)+'px';
+  }
+ }
  const mid=positionOn(plotY,D.avg[plotY.j])*H/100;
  const ends=[$('horizontalLeft'),$('horizontalRight')];
  for(const [i,el] of ends.entries()){
