@@ -196,6 +196,7 @@ header,footer,details,.line,#detail,#detail #info,#detail #profile,#proof,
 #answers .versus select{flex:1;color:#242321;font-weight:400}
 #answers .chartkey [hidden]{display:none}
 #answers .chartkey i{height:0;background:none;border-top:3.6px solid var(--paint)}
+#answers #primaryKey i{height:11px;background:var(--tint)}
 #answers .chartkey .refLine{border-color:var(--ref)}
 #answers .chartkey .dash,.national:before{border-top:2px dashed var(--mean)}
 #answers .national,#answers #meanName,.score-national{color:var(--mean);font-weight:450}
@@ -366,7 +367,7 @@ footer a.source:focus:not(:focus-visible){outline:0}
 <div id="answerBody" hidden>
 <div id="charts"></div>
 <p class="sub" id="explain"></p>
-<div class="flex end"><p class="sub">선택지 위의 점은 실제 가중 응답률입니다. 곡선은 선택지 사이를 이어 그렸습니다.<br>인원은 원자료 기준이며 반올림으로 비율의 합이 100%와 다를 수 있습니다.</p><button id="returnTop">문항 맨 위로 ↑</button></div>
+<div class="flex end"><p class="sub">곡선은 각 선택지의 가중 응답률을 이어 그렸습니다.<br>인원은 원자료 기준이며 반올림으로 비율의 합이 100%와 다를 수 있습니다.</p><button id="returnTop">문항 맨 위로 ↑</button></div>
 </div></section>
 <section class="line"><div class="axisTitle"><h2>유형별 여섯 축 평균 점수</h2><button type="button" class="axisHelp" popovertarget="axisGuide" aria-label="축 점수 설명과 5단계 범례" aria-controls="axisGuide"><span aria-hidden="true">i</span></button></div><div id="matrixItems"></div></section>
 <section id="segments" class="line web" aria-labelledby="segmentTitle">
@@ -499,9 +500,10 @@ function curve(svg,q,i,r){
  const fills=[],lines=[],marks=[];
  for(const {id,cls,color} of series){
   const d=path(q.p[id]),mean=id===ALL;
-  if(!mean)fills.push('<path d="'+d+' V'+base+' H0 Z" fill="'+tileColor[id]+'" opacity="'+(series.length===3?'.11':'.26')+'"/>');
+  if(cls==='ours')fills.push('<path class="area-ours" d="'+d+' V'+base+' H0 Z" fill="var(--tint)"/>');
   const style=mean?'stroke-width="2" stroke-dasharray="5 5"':'stroke-width="3.6"';
   lines.push('<path class="line-'+cls+'" d="'+d+'" stroke="'+color+'" fill="none" '+style+'/>');
+  if(cls==='comparison')continue;
   q.choices.forEach((_,a)=>{
    const x=xx(a),y=yy(q.p[id][a]);
    marks.push('<circle class="dot-'+cls+'" cx="'+x+'" cy="'+y+'" r="'+(mean?2.5:4.5)+'" fill="'+(mean?'#fff9f2':color)+'" stroke="'+(mean?color:'#fff9f2')+'" stroke-width="1.5"/>');
@@ -561,6 +563,7 @@ function fill(){
   answers.style.setProperty(line,colorFor(id,false));
   answers.style.setProperty(ink,colorFor(id,true));
  }
+ answers.style.setProperty('--tint',i===ALL?'transparent':'color-mix(in srgb,'+tileColor[i]+' 26%,transparent)');
  $('primaryKey').hidden=i===ALL;
  $('refKey').hidden=r<0||r===ALL;
  const name=id=>groups[id].tag[0]+' '+fmt(groups[id].n)+'명';
